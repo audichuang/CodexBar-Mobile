@@ -15,8 +15,8 @@ def fixture(isolated):
 class ScopeTests(unittest.TestCase):
     def test_exact_signed_test_entitlements(self):
         self.assertEqual(probe.expected_entitlements(True), {
-            'com.apple.application-identifier': '3TUERHN53E.com.o1xhack.codexbar.productivitytest',
-            'com.apple.developer.team-identifier': '3TUERHN53E',
+            'com.apple.application-identifier': '37HFR5V2JJ.com.audichuang.codexbar.productivitytest',
+            'com.apple.developer.team-identifier': '37HFR5V2JJ',
             'com.apple.developer.icloud-container-identifiers': ['iCloud.com.o1xhack.productivity'],
             'com.apple.developer.icloud-services': ['CloudKit'],
             'com.apple.developer.icloud-container-environment': 'Production',
@@ -34,10 +34,10 @@ class ScopeTests(unittest.TestCase):
                 (probe.CLOUD + 'container-identifiers', ['*']),
                 (probe.CLOUD + 'container-identifiers', []),
                 (probe.CLOUD + 'container-environment', 'Development'),
-                ('com.apple.application-identifier', '3TUERHN53E.com.o1xhack.codexbar'),
+                ('com.apple.application-identifier', '37HFR5V2JJ.com.audichuang.codexbar'),
                 ('com.apple.developer.ubiquity-container-identifiers', [probe.CONTAINERS[0]]),
-                ('com.apple.security.application-groups', ['3TUERHN53E.com.steipete.codexbar']),
-                (probe.KVS, '3TUERHN53E.com.codexbar.shared')]:
+                ('com.apple.security.application-groups', ['37HFR5V2JJ.com.steipete.codexbar']),
+                (probe.KVS, '37HFR5V2JJ.com.codexbar.shared')]:
             with self.subTest(key=key, value=value), self.assertRaises(SystemExit):
                 p = fixture(True)
                 p['Entitlements'][key] = value
@@ -45,7 +45,7 @@ class ScopeTests(unittest.TestCase):
 
     def test_generic_profile_kvs_is_never_requested(self):
         p = fixture(True)
-        p['Entitlements'][probe.KVS] = '3TUERHN53E.*'
+        p['Entitlements'][probe.KVS] = '37HFR5V2JJ.*'
         self.assertEqual(probe.check_profile(p, True), [b'fixture'])
         self.assertNotIn(probe.KVS, probe.expected_entitlements(True))
 
