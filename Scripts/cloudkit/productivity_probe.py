@@ -10,12 +10,12 @@ import subprocess
 import tempfile
 
 
-TEAM = '3TUERHN53E'
-BUNDLE = 'com.o1xhack.codexbar'
-TEST_BUNDLE = 'com.o1xhack.codexbar.productivitytest'
+TEAM = '37HFR5V2JJ'
+BUNDLE = 'com.audichuang.codexbar'
+TEST_BUNDLE = 'com.audichuang.codexbar.productivitytest'
 IDENTITY = f'Developer ID Application: Yuxiao Wang ({TEAM})'
 CLOUD = 'com.apple.developer.icloud-'
-CONTAINERS = ['iCloud.com.o1xhack.codexbar', 'iCloud.com.o1xhack.productivity']
+CONTAINERS = ['iCloud.com.audichuang.codexbar', 'iCloud.com.o1xhack.productivity']
 KVS = 'com.apple.developer.ubiquity-kvstore-identifier'
 ENTS = {
     'com.apple.application-identifier': f'{TEAM}.{BUNDLE}',
