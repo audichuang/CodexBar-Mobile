@@ -28,7 +28,7 @@ class PackagedAppLaunchTests(unittest.TestCase):
             stubs.mkdir()
             app = root / "CodexBar.app"
             (app / "Contents/Helpers/CodexBar_CodexBarCore.bundle").mkdir(parents=True)
-            bundle_id = "com.o1xhack.codexbar.debug"
+            bundle_id = "com.audichuang.codexbar.debug"
             (app / "Contents/Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": bundle_id}))
             child = f"#!{sys.executable}\n" + textwrap.dedent(f"""\
                 import json, os, sys, time
