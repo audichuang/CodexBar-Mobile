@@ -245,12 +245,12 @@ public final class CloudSyncManager: SyncPushing, @unchecked Sendable {
     /// Resolved on use, because reading or synchronizing the store can wait on
     /// the iCloud daemon and must never happen on the main thread at launch.
     private var kvsStore: NSUbiquitousKeyValueStore { .default }
-    private static let kvsQueue = DispatchQueue(label: "com.o1xhack.codexbar.kvs", qos: .userInitiated)
+    private static let kvsQueue = DispatchQueue(label: "com.audichuang.codexbar.kvs", qos: .userInitiated)
     private var kvsObserverToken: NSObjectProtocol?
 
     #if canImport(OSLog)
     private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "com.o1xhack.codexbar",
+        subsystem: Bundle.main.bundleIdentifier ?? "com.audichuang.codexbar",
         category: "cloudkit-sync")
     #endif
 
