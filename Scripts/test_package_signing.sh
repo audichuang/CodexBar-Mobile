@@ -127,7 +127,7 @@ from datetime import datetime
 from pathlib import Path
 
 source = Path(sys.argv[1]).read_text()
-start = source.index('BUNDLE_ID="com.o1xhack.codexbar"')
+start = source.index('BUNDLE_ID="com.audichuang.codexbar"')
 end = source.index('BUILD_TIMESTAMP=', start)
 generation = source[start:end]
 start = source.index('# Embed provisioning profile.')
@@ -149,7 +149,7 @@ for configuration, signing, profile_present, allow_lldb in itertools.product(
         upstream = root / 'Scripts/profiles/CodexBar-DeveloperID.provisionprofile'
         upstream.parent.mkdir(parents=True)
         upstream.write_text('incompatible upstream profile marker\n')
-        env = dict(os.environ, ROOT=str(root), APP=str(app), APP_TEAM_ID='3TUERHN53E',
+        env = dict(os.environ, ROOT=str(root), APP=str(app), APP_TEAM_ID='37HFR5V2JJ',
                    CODEXBAR_PRODUCTIVITY_PROFILE='',
                    CONF=configuration, LOWER_CONF=configuration, SIGNING_MODE=signing, ALLOW_LLDB=allow_lldb)
         result = subprocess.run(['bash', '-eu', '-c', generation + '\n' + embedding],
@@ -166,10 +166,10 @@ for configuration, signing, profile_present, allow_lldb in itertools.product(
         assert app_entitlements['com.apple.security.automation.apple-events'] is True
         cloudkit = signing == 'identity'
         if cloudkit:
-            assert app_entitlements['com.apple.developer.team-identifier'] == '3TUERHN53E'
+            assert app_entitlements['com.apple.developer.team-identifier'] == '37HFR5V2JJ'
             assert app_entitlements['com.apple.developer.icloud-container-environment'] == 'Production'
-            assert app_entitlements['com.apple.developer.icloud-container-identifiers'] == ['iCloud.com.o1xhack.codexbar']
-            group = '3TUERHN53E.com.steipete.codexbar' + ('.debug' if configuration == 'debug' else '')
+            assert app_entitlements['com.apple.developer.icloud-container-identifiers'] == ['iCloud.com.audichuang.codexbar']
+            group = '37HFR5V2JJ.com.steipete.codexbar' + ('.debug' if configuration == 'debug' else '')
             assert app_entitlements['com.apple.security.application-groups'] == [group]
             assert widget_entitlements['com.apple.security.application-groups'] == [group]
             assert cli_entitlements['com.apple.security.application-groups'] == [group]
@@ -186,7 +186,7 @@ for configuration, signing, profile_present, allow_lldb in itertools.product(
             assert embedded.read_bytes() == profile.read_bytes()
 print('16 entitlement/profile configuration cases passed.')
 
-legacy = 'iCloud.com.o1xhack.codexbar'
+legacy = 'iCloud.com.audichuang.codexbar'
 productivity = 'iCloud.com.o1xhack.productivity'
 start = source.index('sign_main_app() {')
 sign_main_app = source[start:source.index('\n}\n', start) + 3]
@@ -204,15 +204,15 @@ for case in ['valid', 'wrong-leaf', 'legacy', 'no-legacy', 'development', 'wrong
             'DeveloperCertificates': [b'retired-test-leaf', b'current-test-leaf'],
             'ExpirationDate': datetime(2000 if case == 'expired' else 2099, 1, 1),
             'Entitlements': {
-                'com.apple.application-identifier': '3TUERHN53E.com.o1xhack.codexbar' + ('.mobile' if case == 'wrong-app' else ''),
-                'com.apple.developer.team-identifier': '3TUERHN53E',
-                'com.apple.developer.ubiquity-kvstore-identifier': '3TUERHN53E.*',
+                'com.apple.application-identifier': '37HFR5V2JJ.com.audichuang.codexbar' + ('.mobile' if case == 'wrong-app' else ''),
+                'com.apple.developer.team-identifier': '37HFR5V2JJ',
+                'com.apple.developer.ubiquity-kvstore-identifier': '37HFR5V2JJ.*',
                 'com.apple.developer.icloud-services': '*',
                 'com.apple.developer.icloud-container-environment': 'Development' if case == 'development' else 'Production',
                 'com.apple.developer.icloud-container-identifiers': ids,
             },
         }))
-        env = dict(os.environ, ROOT=str(root), APP=str(app), APP_TEAM_ID='3TUERHN53E', ALLOW_LLDB='0',
+        env = dict(os.environ, ROOT=str(root), APP=str(app), APP_TEAM_ID='37HFR5V2JJ', ALLOW_LLDB='0',
                    LOWER_CONF='debug' if case == 'debug' else 'release', SIGNING_MODE='adhoc' if case == 'adhoc' else 'identity',
                    CODEXBAR_PRODUCTIVITY_PROFILE=str(profile), STAGED_APP_PATH=str(root / 'stage-marker'),
                    PATH=str(root) + os.pathsep + os.environ['PATH'],

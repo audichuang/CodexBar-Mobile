@@ -7,9 +7,9 @@ enum ProductivityAcceptance {
     enum Failure: Error { case fixture, receipt, accountChanged }
 
     #if PRODUCTIVITY_TEST_PROBE
-    static let bundleID = "com.o1xhack.codexbar.productivitytest"
+    static let bundleID = "com.audichuang.codexbar.productivitytest"
     #else
-    static let bundleID = "com.o1xhack.codexbar"
+    static let bundleID = "com.audichuang.codexbar"
     #endif
 
     struct Receipt: Codable {
@@ -82,7 +82,7 @@ enum ProductivityAcceptance {
             receipt = Receipt(nonce: nonce, accountTag: digest("\(nonce.uuidString):\(owner)"), bundleID: bundleID)
         } else {
             receipt = try JSONDecoder().decode(Receipt.self, from: Data(contentsOf: path))
-            guard (receipt.bundleID ?? "com.o1xhack.codexbar") == bundleID,
+            guard (receipt.bundleID ?? "com.audichuang.codexbar") == bundleID,
                   receipt.accountTag == digest("\(receipt.nonce.uuidString):\(owner)") else { throw Failure.accountChanged }
         }
         let fact = fixture(receipt.nonce)

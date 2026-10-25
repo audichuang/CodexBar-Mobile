@@ -232,12 +232,12 @@ if [[ -f "$ICON_SOURCE" ]]; then
   iconutil --convert icns --output "$ICON_TARGET" "$ICON_SOURCE"
 fi
 
-BUNDLE_ID="com.o1xhack.codexbar"
+BUNDLE_ID="com.audichuang.codexbar"
 RELEASE_BRANCH="${CODEXBAR_RELEASE_BRANCH:-mobile-dev}"
-FEED_URL="https://raw.githubusercontent.com/o1xhack/CodexBar-Mobile/${RELEASE_BRANCH}/appcast.xml"
+FEED_URL="https://raw.githubusercontent.com/audichuang/CodexBar-Mobile/${RELEASE_BRANCH}/appcast.xml"
 AUTO_CHECKS=true
 if [[ "$LOWER_CONF" == "debug" ]]; then
-  BUNDLE_ID="com.o1xhack.codexbar.debug"
+  BUNDLE_ID="com.audichuang.codexbar.debug"
   FEED_URL=""
   AUTO_CHECKS=false
 fi
@@ -250,10 +250,10 @@ WIDGET_BUNDLE_ID="${BUNDLE_ID}.widget"
 # to o1xhack's team ID. APP_TEAM_ID is referenced in CFBundleInfo plist
 # embeds (CodexBarTeamID key) at line ~324 / ~420 — required for app group
 # discovery between the main app and Widget extension.
-APP_TEAM_ID="${APP_TEAM_ID:-3TUERHN53E}"
+APP_TEAM_ID="${APP_TEAM_ID:-37HFR5V2JJ}"
 # Match AppGroupSupport.currentGroupID; Team-prefixed macOS groups need no profile.
 APP_GROUP_ID="${APP_TEAM_ID}.com.steipete.codexbar"
-ICLOUD_KVS_ID="${CODEXBAR_ICLOUD_KVS_ID:-3TUERHN53E.com.codexbar.shared}"
+ICLOUD_KVS_ID="${CODEXBAR_ICLOUD_KVS_ID:-37HFR5V2JJ.com.codexbar.shared}"
 INCLUDE_SHARED_ENTITLEMENTS=1
 if [[ "$BUNDLE_ID" == *".debug"* ]]; then
   APP_GROUP_ID="${APP_TEAM_ID}.com.steipete.codexbar.debug"
@@ -266,7 +266,7 @@ PRODUCTIVITY_ENTITLEMENT=""
 if [[ -n "${CODEXBAR_PRODUCTIVITY_PROFILE:-}" ]]; then
   # A legacy profile must still package the unchanged one-container app. The
   # successor is opt-in, Mac main app only; never infer it from a file's name.
-  if [[ "$BUNDLE_ID" != "com.o1xhack.codexbar" || "$SIGNING_MODE" != "identity" || "$APP_TEAM_ID" != "3TUERHN53E" ]]; then
+  if [[ "$BUNDLE_ID" != "com.audichuang.codexbar" || "$SIGNING_MODE" != "identity" || "$APP_TEAM_ID" != "37HFR5V2JJ" ]]; then
     echo "ERROR: Productivity requires an identity-signed release configuration for the fork Mac App ID." >&2
     exit 1
   fi
@@ -282,13 +282,13 @@ services = e.get("com.apple.developer.icloud-services")
 containers = e.get("com.apple.developer.icloud-container-identifiers")
 if not ("OSX" in p.get("Platform", []) and p.get("ProvisionsAllDevices") is True
         and p["ExpirationDate"] > datetime.utcnow()
-        and e.get("com.apple.application-identifier") == "3TUERHN53E.com.o1xhack.codexbar"
-        and e.get("com.apple.developer.team-identifier") == "3TUERHN53E"
+        and e.get("com.apple.application-identifier") == "37HFR5V2JJ.com.audichuang.codexbar"
+        and e.get("com.apple.developer.team-identifier") == "37HFR5V2JJ"
         and fnmatchcase(sys.argv[1], e.get("com.apple.developer.ubiquity-kvstore-identifier", ""))
         and (env == "Production" or isinstance(env, list) and "Production" in env)
         and (services == "*" or isinstance(services, list) and "CloudKit" in services)
         and isinstance(containers, list)
-        and {"iCloud.com.o1xhack.codexbar", "iCloud.com.o1xhack.productivity"} <= set(containers)):
+        and {"iCloud.com.audichuang.codexbar", "iCloud.com.o1xhack.productivity"} <= set(containers)):
     sys.exit("ERROR: Productivity needs an unexpired fork Developer ID profile authorizing both Production containers.")
 ' "$ICLOUD_KVS_ID"
   PRODUCTIVITY_ENTITLEMENT='<string>iCloud.com.o1xhack.productivity</string>'
@@ -307,7 +307,7 @@ NEEDS_GET_TASK_ALLOW=0
 if [[ "$ALLOW_LLDB" == "1" ]]; then
   NEEDS_GET_TASK_ALLOW=1
 elif [[ "$SIGNING_MODE" != "adhoc" ]]; then
-  _EFFECTIVE_ID="${APP_IDENTITY:-Developer ID Application: Yuxiao Wang (3TUERHN53E)}"
+  _EFFECTIVE_ID="${APP_IDENTITY:-Developer ID Application: Yung Chun Chuang (37HFR5V2JJ)}"
   if [[ "$_EFFECTIVE_ID" == "Apple Development:"* ]]; then
     NEEDS_GET_TASK_ALLOW=1
   fi
@@ -321,9 +321,9 @@ cat > "$APP_ENTITLEMENTS" <<PLIST
     <true/>
     $(if [[ "$INCLUDE_SHARED_ENTITLEMENTS" == "1" ]]; then cat <<EOF
 <key>com.apple.application-identifier</key>
-    <string>3TUERHN53E.${BUNDLE_ID}</string>
+    <string>37HFR5V2JJ.${BUNDLE_ID}</string>
     <key>com.apple.developer.team-identifier</key>
-    <string>3TUERHN53E</string>
+    <string>37HFR5V2JJ</string>
     <key>com.apple.security.application-groups</key>
     <array>
         <string>${APP_GROUP_ID}</string>
@@ -336,7 +336,7 @@ cat > "$APP_ENTITLEMENTS" <<PLIST
     </array>
     <key>com.apple.developer.icloud-container-identifiers</key>
     <array>
-        <string>iCloud.com.o1xhack.codexbar</string>
+        <string>iCloud.com.audichuang.codexbar</string>
         ${PRODUCTIVITY_ENTITLEMENT}
     </array>
     <key>com.apple.developer.icloud-container-environment</key>
@@ -403,7 +403,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>NSAppleEventsUsageDescription</key>
     <string>CodexBar runs commands in your selected terminal when you choose Open Terminal.</string>
     <key>SUFeedURL</key><string>${FEED_URL}</string>
-    <key>SUPublicEDKey</key><string>eBPpE8Yx+2Dbl/viiieSBqdfSC8t20g657Dgas+Xw3o=</string>
+    <key>SUPublicEDKey</key><string>Ap5ROjdeTY0W74UZvHhNXUquirI11sGKZBBr+g8yu2M=</string>
     <key>SUEnableAutomaticChecks</key><${AUTO_CHECKS}/>
     <key>CodexMobileVersion</key><string>${MOBILE_VERSION}</string>
     <key>SUAutomaticallyUpdate</key><true/>
@@ -619,7 +619,7 @@ elif [[ "$ALLOW_LLDB" == "1" ]]; then
   CODESIGN_ID="-"
   CODESIGN_ARGS=(--force --sign "$CODESIGN_ID")
 else
-  CODESIGN_ID="${APP_IDENTITY:-Developer ID Application: Yuxiao Wang (3TUERHN53E)}"
+  CODESIGN_ID="${APP_IDENTITY:-Developer ID Application: Yung Chun Chuang (37HFR5V2JJ)}"
   if [[ "$CODESIGN_ID" == "Apple Development:"* ]]; then
     CODESIGN_ARGS=(--force --sign "$CODESIGN_ID")
   else
@@ -675,8 +675,8 @@ import tempfile
 from pathlib import Path
 
 app = Path(sys.argv[1])
-requirement = ('identifier "com.o1xhack.codexbar" and anchor apple generic and '
-               'certificate leaf[subject.OU] = "3TUERHN53E" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists')
+requirement = ('identifier "com.audichuang.codexbar" and anchor apple generic and '
+               'certificate leaf[subject.OU] = "37HFR5V2JJ" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists')
 subprocess.run(['codesign', '--verify', '--strict', '-R=' + requirement, app], check=True)
 profile = plistlib.loads(subprocess.check_output(['security', 'cms', '-D', '-i', app / 'Contents/embedded.provisionprofile']))
 with tempfile.TemporaryDirectory(prefix='codexbar-signer-') as temp:
