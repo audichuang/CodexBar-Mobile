@@ -1456,6 +1456,7 @@ final class CloudSyncEngine: CKSyncEngineDelegate {
             }
             if !changes.savedRecords.isEmpty || !changes.deletedRecordIDs.isEmpty {
                 self.quotaRetryState.reset()
+                self.snapshotSendKick.clearBackoff()
             }
             let savedNames = changes.savedRecords.compactMap { record -> String? in
                 guard CloudSyncBatchRecordProvider.shouldApplySaveResult(
