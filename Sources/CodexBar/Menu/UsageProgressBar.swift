@@ -57,6 +57,10 @@ struct UsageProgressBar: View {
             workdayPercents: self.workdayMarkerPercents,
             workdayAppearance: self.workdayTickAppearance)
         Canvas { context, size in
+            // fork hook: segmented meter, UsageProgressBar+ForkSegmented.swift
+            if Self.forkUsesSegmentedMeter {
+                return self.forkDrawSegmented(in: &context, size: size, self.isHighlighted, self.displayScale)
+            }
             let scale = max(self.displayScale, 1)
             let fillWidth = size.width * Self.renderedFillPercent(self.percent) / 100
             let cornerRadius = size.height / 2
@@ -127,7 +131,7 @@ struct UsageProgressBar: View {
                 context.fill(stripes.center.applying(shift), with: .color(stripeColor))
             }
         }
-        .frame(height: 6)
+        .frame(height: Self.forkBarHeight) // fork hook: segmented meter height
         .accessibilityLabel(self.accessibilityLabel)
         .accessibilityValue(self.markerAccessibilityValue(markers))
     }
