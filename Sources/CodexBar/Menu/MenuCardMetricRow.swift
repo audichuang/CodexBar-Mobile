@@ -64,6 +64,7 @@ struct MetricRow: View {
             }
         }
         .help(self.metric.helpText ?? "")
+        .environment(\.forkPaceStatus, ForkPaceStatus(metric: self.metric)) // fork hook: pace glyph
         .frame(maxWidth: .infinity, alignment: .leading)
         .clipped()
     }
@@ -83,7 +84,7 @@ struct MetricRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .overlay(alignment: .topLeading) {
                 if let text, !text.isEmpty {
-                    Text(text)
+                    Text(self.forkStyledMeta(text, highlighted: self.isHighlighted)) // fork hook: pace tint
                         .monospacedDigit()
                         .font(.footnote)
                         .foregroundStyle(MenuHighlightStyle.secondary(self.isHighlighted))
