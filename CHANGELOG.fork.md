@@ -29,6 +29,8 @@ Fork-only changes. Upstream history lives in CHANGELOG.md.
 
 ### Fixed
 
+- macOS kept showing the old widget list after a fork release: the widget extension's build number now includes `FORK_PATCH` (for example `177.1.4`), so the system reloads the widgets each release.
+
 - "just now" had no translation.
 
 ## 0.82.0.1 - audi.2
