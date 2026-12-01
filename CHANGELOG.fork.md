@@ -14,6 +14,8 @@ Fork-only changes. Upstream history lives in CHANGELOG.md.
 
 ## Unreleased
 
+- Synced to the upstream 0.85.0.2 / Mobile 3.6.0 release, retaining the fork’s account and widget presentation.
+
 ### Changed
 
 - Synced to steipete v0.85.0 on top of the o1xhack mobile 3.3.0 base (`0.85.0.1-mobile.3.3.0`). o1xhack's own Codex pricing-model helper now also keeps native Ultrafast rows on their own model, matching upstream.
