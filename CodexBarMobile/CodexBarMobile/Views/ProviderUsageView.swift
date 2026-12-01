@@ -225,7 +225,7 @@ struct ProviderUsageView: View {
                 line: self.subtitleLine(),
                 providerID: self.provider.providerID,
                 loginMethod: self.provider.loginMethod,
-                hidePersonalInfo: self.hidePersonalInfo)
+                hidePersonalInfo: self.hidePersonalInfo, locale: self.locale)
             HStack(spacing: 4) {
                 Text(self.provider.lastUpdated.formatted(.relative(presentation: .named)))
                 if let status = self.sourceStatus, let device = status.sourceDeviceName,

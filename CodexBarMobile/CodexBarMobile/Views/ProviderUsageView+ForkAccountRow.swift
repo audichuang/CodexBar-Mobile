@@ -1,12 +1,11 @@
 import SwiftUI
 
 struct ForkProviderAccountRow: View {
-    @Environment(\.locale) private var locale
-
     let line: String?
     let providerID: String
     let loginMethod: String?
     let hidePersonalInfo: Bool
+    let locale: Locale
 
     /// Email + plan badge. The email stays on one line (middle truncation);
     /// when it cannot fit beside the badge (large Dynamic Type, long email) the
