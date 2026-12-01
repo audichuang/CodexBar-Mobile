@@ -451,7 +451,7 @@ struct ProviderUsageView: View {
     private static func formatUSD(_ value: Double) -> String { CostFormatting.usd(value) }
 }
 
-private enum MobilePersonalInfoRedactor {
+enum MobilePersonalInfoRedactor { // fork hook: ForkProviderAccountRow
     private static var emailPlaceholder: String {
         String(localized: "Hidden")
     }

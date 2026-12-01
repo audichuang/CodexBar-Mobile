@@ -291,6 +291,7 @@
 		C5E60279E0480395AA7A2173 /* MultiMacFailureFallbackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EA13B9FFD33839726199D1E /* MultiMacFailureFallbackTests.swift */; };
 		C6C81CA18638AEA1C3E12156 /* SummaryCardEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8D1A686D11DB3E3BB3D5B96 /* SummaryCardEditor.swift */; };
 		C726D4D9AD05090D24B6072F /* V047SyncCompatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2FFDF15F388840A5925EF1B /* V047SyncCompatTests.swift */; };
+		C7E7D6EB10F06F7D5E1AD130 /* ProviderUsageView+ForkAccountRowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043F627C8CD87DC697A6F3D7 /* ProviderUsageView+ForkAccountRowTests.swift */; };
 		C87E63885A58161DEE788B56 /* EmailRedaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6F8FEDE802C46B955E249A /* EmailRedaction.swift */; };
 		C88251CF2987E9D135DFA5C0 /* CodexBarSync.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D34FB83FA26B8508F5A3D9FB /* CodexBarSync.framework */; };
 		C885CA3ECB98F01C13FE8CB9 /* UsageQuotaSourceResolverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9CC28A43890FFBA5BE49E0E /* UsageQuotaSourceResolverTests.swift */; };
@@ -469,6 +470,7 @@
 		01AA3F7A048F7301BC92A1A2 /* QuotaZoneNotificationParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaZoneNotificationParser.swift; sourceTree = "<group>"; };
 		026226E3F5DB8E1DD9E87257 /* CrossModelUsageCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossModelUsageCard.swift; sourceTree = "<group>"; };
 		037C02AFA0AD5472CE3B718E /* QuotaPaceWindowSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaPaceWindowSelection.swift; sourceTree = "<group>"; };
+		043F627C8CD87DC697A6F3D7 /* ProviderUsageView+ForkAccountRowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProviderUsageView+ForkAccountRowTests.swift"; sourceTree = "<group>"; };
 		04473E13F793B1EDF3EF4280 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		05C1218407426AA0AB7E2D32 /* CostHistoryWorkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CostHistoryWorkerTests.swift; sourceTree = "<group>"; };
 		085CDD42120B39B956381B5D /* V045ProviderSnapshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V045ProviderSnapshots.swift; sourceTree = "<group>"; };
@@ -886,6 +888,7 @@
 				CC94BA62C1AD26767A4958DC /* ProviderColorPaletteTests.swift */,
 				FE9071F7D486291F965B4E89 /* ProviderDetailsView+ForkCompactTests.swift */,
 				C0369FFFEB823BDDD0EF77D4 /* ProviderSourceNoticePlacementTests.swift */,
+				043F627C8CD87DC697A6F3D7 /* ProviderUsageView+ForkAccountRowTests.swift */,
 				96F4B4918D5CB25D930D349C /* ProviderUsageViewSubtitleTests.swift */,
 				F29398405BA75DD7486CCA9D /* QuotaPaceWidgetTests.swift */,
 				29B14C32D26907D70972E910 /* QuotaPaceWindowPickerTests.swift */,
@@ -1619,6 +1622,7 @@
 				F78F3508FDA61D1B36D66800 /* ProviderColorPaletteTests.swift in Sources */,
 				9283906FA0A4E83F79C03C24 /* ProviderDetailsView+ForkCompactTests.swift in Sources */,
 				95F3F3E9381B3185C4A74746 /* ProviderSourceNoticePlacementTests.swift in Sources */,
+				C7E7D6EB10F06F7D5E1AD130 /* ProviderUsageView+ForkAccountRowTests.swift in Sources */,
 				E7948A0383825AE3E4A49801 /* ProviderUsageViewSubtitleTests.swift in Sources */,
 				3E5AFF6C6E5FEDFEEC7856DD /* QuotaPaceWidgetTests.swift in Sources */,
 				8276337A9416D92544F95667 /* QuotaPaceWindowPickerTests.swift in Sources */,

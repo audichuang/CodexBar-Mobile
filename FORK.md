@@ -132,7 +132,7 @@ These carry identity strings or fork packaging calls and nothing else. Larger fo
 | `CodexBarMobile/CodexBarMobile/Models/ProviderAccountGroup.swift` | account title from `accountLabel` (inline) |
 | `CodexBarMobile/CodexBarMobile/Models/WidgetActivityPublisher.swift` | publishes account records to widgets (inline) |
 | `CodexBarMobile/CodexBarMobile/Views/ProviderDetailView.swift`, `CodexBarMobile/CodexBarMobile/Views/TokenActivityView.swift` | day-key hardening, Dynamic Type month labels (inline); `ProviderDetailView` routes details through `ForkProviderDetailsView` (`ProviderDetailsView+ForkCompact.swift`), which gives user-plugin quota rows a one-line layout (3 lines) |
-| `CodexBarMobile/CodexBarMobile/Views/ProviderUsageView.swift` | account row wraps the badge without truncating email into multiple lines | `ProviderUsageView+ForkAccountRow.swift` |
+| `CodexBarMobile/CodexBarMobile/Views/ProviderUsageView.swift` | account row wraps the badge without truncating email into multiple lines; expose redactor to preserve privacy | `ProviderUsageView+ForkAccountRow.swift` |
 
 ### Widgets
 

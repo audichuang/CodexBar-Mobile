@@ -7,16 +7,20 @@ struct ForkProviderAccountRow: View {
     let hidePersonalInfo: Bool
     let locale: Locale
 
+    var displayPlan: String? {
+        self.loginMethod.map {
+            let localized = ProviderDetailLocalization.localizedValue(
+                $0, providerID: self.providerID, locale: self.locale)
+            return MobilePersonalInfoRedactor.redactEmails(
+                in: localized, isEnabled: self.hidePersonalInfo) ?? localized
+        }
+    }
+
     /// Email + plan badge. The email stays on one line (middle truncation);
     /// when it cannot fit beside the badge (large Dynamic Type, long email) the
     /// badge drops below it instead of squeezing the email into a char-wrapped column.
     var body: some View {
-        let plan = self.loginMethod.map {
-            let displayPlan = ProviderDetailLocalization.localizedValue(
-                $0, providerID: self.providerID, locale: self.locale)
-            return MobilePersonalInfoRedactor.redactEmails(
-                in: displayPlan, isEnabled: self.hidePersonalInfo) ?? displayPlan
-        }
+        let plan = self.displayPlan
         if self.line != nil || plan != nil {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 8) {
