@@ -16,7 +16,7 @@ CodexBarMobile/CodexBarMobile/Models/WidgetActivityPublisher.swift	8	fork hook i
 CodexBarMobile/CodexBarMobile/Storage/ModelContainerFactory.swift	3	fork hook in iOS app code (calls fork-owned extension)
 CodexBarMobile/CodexBarMobile/Views/OnboardingView.swift	3	fork hook in iOS app code (calls fork-owned extension)
 CodexBarMobile/CodexBarMobile/Views/ProviderDetailView.swift	116	fork hook in iOS app code (calls fork-owned extension)
-CodexBarMobile/CodexBarMobile/Views/ProviderUsageView.swift	77	fork hook in iOS app code (calls fork-owned extension)
+CodexBarMobile/CodexBarMobile/Views/ProviderUsageView.swift	29	fork hook for wrapping account row
 CodexBarMobile/CodexBarMobile/Views/TokenActivityView.swift	42	fork hook in iOS app code (calls fork-owned extension)
 CodexBarMobile/CodexBarMobilePushExtension/PushExtension.entitlements	2	fork team/app-group/iCloud identity in entitlements
 CodexBarMobile/CodexBarMobileTests/MobileDisplayFormattingTests.swift	90	fork test coverage added to upstream-owned test file
@@ -57,6 +57,7 @@ Scripts/sparkle_helpers.sh	2	fork identity adaptation of upstream release/CI scr
 Scripts/test_fork_readme_guard.sh	2	fork identity adaptation of upstream release script test
 Scripts/test_ios_upload_contract.sh	12	fork identity adaptation of upstream release script test
 Scripts/test_package_product_paths.sh	12	fork identity adaptation of upstream release script test
+Scripts/test_packaged_app_launch.py	2	fork identity adaptation of upstream launch test
 Scripts/test_package_signing.sh	10	fork identity adaptation of upstream release script test
 Scripts/test_pr_review_gate.sh	12	fork identity adaptation of upstream release script test
 Scripts/test_release_cli_workflow.sh	2	fork identity adaptation of upstream release script test

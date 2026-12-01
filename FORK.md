@@ -89,7 +89,7 @@ Fork-only: `.github/workflows/release-mac.yml`, `.github/README.md`.
 These carry identity strings or fork packaging calls and nothing else. Larger fork logic goes to `Scripts/fork/` (for example `package_app.sh` calls `Scripts/fork/package_app_fork.sh`).
 
 - Release and CI: `Scripts/changelog-to-html.sh`, `Scripts/check_fork_readme.sh`, `Scripts/check_pr_review_gate.sh`, `Scripts/check-release-assets.sh`, `Scripts/ci_macos_test_gate.sh`, `Scripts/cloudkit/deploy_schema.sh`, `Scripts/compile_and_run.sh`, `Scripts/deploy_quota_account_email_field.sh`, `Scripts/make_appcast.sh`, `Scripts/package_app.sh`, `Scripts/release.sh`, `Scripts/sign-and-notarize.sh`, `Scripts/sparkle_helpers.sh`, `Scripts/upload_ios_testflight.sh`, `Scripts/upstream-release-monitor.mjs`
-- Their tests: `Scripts/test_fork_readme_guard.sh`, `Scripts/test_ios_upload_contract.sh`, `Scripts/test_package_product_paths.sh`, `Scripts/test_package_signing.sh`, `Scripts/test_pr_review_gate.sh`, `Scripts/test_release_cli_workflow.sh`, `Scripts/test_release_temp_cleanup.py`
+- Their tests: `Scripts/test_fork_readme_guard.sh`, `Scripts/test_ios_upload_contract.sh`, `Scripts/test_package_product_paths.sh`, `Scripts/test_package_signing.sh`, `Scripts/test_packaged_app_launch.py`, `Scripts/test_pr_review_gate.sh`, `Scripts/test_release_cli_workflow.sh`, `Scripts/test_release_temp_cleanup.py`
 
 ### Entitlements and plists (identity values)
 
@@ -131,7 +131,8 @@ These carry identity strings or fork packaging calls and nothing else. Larger fo
 | `CodexBarMobile/CodexBarMobile/Storage/ModelContainerFactory.swift` | app group via `ForkIdentity` |
 | `CodexBarMobile/CodexBarMobile/Models/ProviderAccountGroup.swift` | account title from `accountLabel` (inline) |
 | `CodexBarMobile/CodexBarMobile/Models/WidgetActivityPublisher.swift` | publishes account records to widgets (inline) |
-| `CodexBarMobile/CodexBarMobile/Views/ProviderDetailView.swift`, `CodexBarMobile/CodexBarMobile/Views/ProviderUsageView.swift`, `CodexBarMobile/CodexBarMobile/Views/TokenActivityView.swift` | account row, day-key hardening, Dynamic Type month labels (inline); `ProviderDetailView` routes details through `ForkProviderDetailsView` (`ProviderDetailsView+ForkCompact.swift`), which gives user-plugin quota rows a one-line layout (3 lines) |
+| `CodexBarMobile/CodexBarMobile/Views/ProviderDetailView.swift`, `CodexBarMobile/CodexBarMobile/Views/TokenActivityView.swift` | day-key hardening, Dynamic Type month labels (inline); `ProviderDetailView` routes details through `ForkProviderDetailsView` (`ProviderDetailsView+ForkCompact.swift`), which gives user-plugin quota rows a one-line layout (3 lines) |
+| `CodexBarMobile/CodexBarMobile/Views/ProviderUsageView.swift` | account row wraps the badge without truncating email into multiple lines | `ProviderUsageView+ForkAccountRow.swift` |
 
 ### Widgets
 
