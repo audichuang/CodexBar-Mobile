@@ -304,6 +304,7 @@
 		CD8A9E9C7D9155CCE3338602 /* CKRecordReservedKeyAuditTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E0C9A4125533AB89F20FFA7 /* CKRecordReservedKeyAuditTests.swift */; };
 		CDE7E605C7EBAA5B0A171477 /* AccountIdentityNormalizeContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E4EAED2E5EE71721D32253 /* AccountIdentityNormalizeContractTests.swift */; };
 		CE1FF0A121D6CCCD9AFB3754 /* WidgetProviderCatalogue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40401457B31DE8E1ADEC1641 /* WidgetProviderCatalogue.swift */; };
+		CEAA080DB6119B18F77F986C /* ProviderUsageView+ForkAccountRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70ACDFE9093504F901FB4E1B /* ProviderUsageView+ForkAccountRow.swift */; };
 		CF5946FFB17517210EEC1EFF /* CyberShareCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 158C8DC0415A1D743CD3D63A /* CyberShareCardView.swift */; };
 		D049C768680FAF4763B7F5B8 /* QuotaProviderList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CECA0608F74E3BA76EE5910 /* QuotaProviderList.swift */; };
 		D0624B0227BF503DC77AC09C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B47F282E1FA9E215551D09F6 /* Localizable.xcstrings */; };
@@ -595,6 +596,7 @@
 		6DCD19FE389036BE565A572D /* PerplexityCreditsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerplexityCreditsCard.swift; sourceTree = "<group>"; };
 		6F8B2EE4A4A283389BC42245 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6FA3777C57410F3854EE5B3C /* UsageQuotaOverviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageQuotaOverviewTests.swift; sourceTree = "<group>"; };
+		70ACDFE9093504F901FB4E1B /* ProviderUsageView+ForkAccountRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProviderUsageView+ForkAccountRow.swift"; sourceTree = "<group>"; };
 		7254D548254F139B35339EF7 /* NSEInvocationLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSEInvocationLog.swift; sourceTree = "<group>"; };
 		731ECB211729DE961CC82954 /* ProviderSourceStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderSourceStatus.swift; sourceTree = "<group>"; };
 		734E172567E501F3041FA875 /* V072ProviderPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V072ProviderPresentationTests.swift; sourceTree = "<group>"; };
@@ -1301,6 +1303,7 @@
 				CB05AAA074EEE8CC4379BD42 /* ProviderDetailView.swift */,
 				DE8DC4580179398C294E7398 /* ProviderSourceNoticeView.swift */,
 				3CAFBA243E25814E22BAAA6B /* ProviderUsageView.swift */,
+				70ACDFE9093504F901FB4E1B /* ProviderUsageView+ForkAccountRow.swift */,
 				64D58D7EEA01A597CFBC160C /* QuotaBurndownSection.swift */,
 				8070CA59B4F85933DD090003 /* ReleaseNotesView.swift */,
 				648239F1ECDA321B0DC8B629 /* ResetCreditCalendarSettingsView.swift */,
@@ -1489,19 +1492,19 @@
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					59BBAD176F2AF8C44F838B73 = {
-						DevelopmentTeam = 37HFR5V2JJ;
+						DevelopmentTeam = "$(FORK_TEAM)";
 					};
 					7916284950C20C9B23853D0B = {
-						DevelopmentTeam = 37HFR5V2JJ;
+						DevelopmentTeam = "$(FORK_TEAM)";
 					};
 					9C83063937EAADDC78C3C7F9 = {
-						DevelopmentTeam = 37HFR5V2JJ;
+						DevelopmentTeam = "$(FORK_TEAM)";
 					};
 					A02A488005F484BB2BC37276 = {
 						TestTargetID = BFE9125269D971C3EB23E583;
 					};
 					BFE9125269D971C3EB23E583 = {
-						DevelopmentTeam = 37HFR5V2JJ;
+						DevelopmentTeam = "$(FORK_TEAM)";
 					};
 				};
 			};
@@ -1768,6 +1771,7 @@
 				7293FA86FFD75B43ACC34E66 /* ProviderSourceStatus.swift in Sources */,
 				6DCDD71DAADD02D424FB0660 /* ProviderUsageSnapshot+Identity.swift in Sources */,
 				0C2DDA8E99A73AA0FE1F72FE /* ProviderUsageSnapshot+QuotaWarnings.swift in Sources */,
+				CEAA080DB6119B18F77F986C /* ProviderUsageView+ForkAccountRow.swift in Sources */,
 				A9305459F82B07AAE8ADC1A2 /* ProviderUsageView.swift in Sources */,
 				3CDD687149DD6C41411D4361 /* ProviderWindowLabel.swift in Sources */,
 				F91FAC531225917E4E86A892 /* PushSetupDiagnostic.swift in Sources */,
@@ -2049,7 +2053,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = CodexBarMobileWidgets/WidgetExtension.entitlements;
 				CURRENT_PROJECT_VERSION = 264;
-				DEVELOPMENT_TEAM = 37HFR5V2JJ;
+				DEVELOPMENT_TEAM = "$(FORK_TEAM)";
 				INFOPLIST_FILE = CodexBarMobileWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2057,7 +2061,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.widgets";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2081,7 +2085,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.sync;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).sync";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2096,7 +2100,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = CodexBarMobileWidgets/WidgetExtension.entitlements;
 				CURRENT_PROJECT_VERSION = 264;
-				DEVELOPMENT_TEAM = 37HFR5V2JJ;
+				DEVELOPMENT_TEAM = "$(FORK_TEAM)";
 				INFOPLIST_FILE = CodexBarMobileWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2104,7 +2108,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.widgets";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2243,7 +2247,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.tests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CodexBarMobile.app/CodexBarMobile";
@@ -2261,7 +2265,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.tests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CodexBarMobile.app/CodexBarMobile";
@@ -2274,7 +2278,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = CodexBarMobilePushExtension/PushExtension.entitlements;
 				CURRENT_PROJECT_VERSION = 264;
-				DEVELOPMENT_TEAM = 37HFR5V2JJ;
+				DEVELOPMENT_TEAM = "$(FORK_TEAM)";
 				INFOPLIST_FILE = CodexBarMobilePushExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2282,7 +2286,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.pushextension;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.pushextension";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2296,7 +2300,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = CodexBarMobileWidgetOptions/WidgetOptions.entitlements;
 				CURRENT_PROJECT_VERSION = 264;
-				DEVELOPMENT_TEAM = 37HFR5V2JJ;
+				DEVELOPMENT_TEAM = "$(FORK_TEAM)";
 				INFOPLIST_FILE = CodexBarMobileWidgetOptions/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2304,7 +2308,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.widgetoptions;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.widgetoptions";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2319,14 +2323,14 @@
 				CODE_SIGN_ENTITLEMENTS = CodexBarMobile/CodexBarMobile.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 264;
-				DEVELOPMENT_TEAM = 37HFR5V2JJ;
+				DEVELOPMENT_TEAM = "$(FORK_TEAM)";
 				INFOPLIST_FILE = CodexBarMobile/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile";
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2344,7 +2348,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.uitests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = CodexBarMobile;
@@ -2358,7 +2362,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = CodexBarMobileWidgetOptions/WidgetOptions.entitlements;
 				CURRENT_PROJECT_VERSION = 264;
-				DEVELOPMENT_TEAM = 37HFR5V2JJ;
+				DEVELOPMENT_TEAM = "$(FORK_TEAM)";
 				INFOPLIST_FILE = CodexBarMobileWidgetOptions/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2366,7 +2370,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.widgetoptions;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.widgetoptions";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2381,14 +2385,14 @@
 				CODE_SIGN_ENTITLEMENTS = CodexBarMobile/CodexBarMobile.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 264;
-				DEVELOPMENT_TEAM = 37HFR5V2JJ;
+				DEVELOPMENT_TEAM = "$(FORK_TEAM)";
 				INFOPLIST_FILE = CodexBarMobile/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile";
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2406,7 +2410,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.uitests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = CodexBarMobile;
@@ -2430,7 +2434,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.sync;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).sync";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2444,7 +2448,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = CodexBarMobilePushExtension/PushExtension.entitlements;
 				CURRENT_PROJECT_VERSION = 264;
-				DEVELOPMENT_TEAM = 37HFR5V2JJ;
+				DEVELOPMENT_TEAM = "$(FORK_TEAM)";
 				INFOPLIST_FILE = CodexBarMobilePushExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2452,7 +2456,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 3.6.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audichuang.codexbar.mobile.pushextension;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORK_BUNDLE_PREFIX).mobile.pushextension";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
