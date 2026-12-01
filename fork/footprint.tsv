@@ -16,7 +16,7 @@ CodexBarMobile/CodexBarMobile/Models/WidgetActivityPublisher.swift	8	fork hook i
 CodexBarMobile/CodexBarMobile/Storage/ModelContainerFactory.swift	3	fork hook in iOS app code (calls fork-owned extension)
 CodexBarMobile/CodexBarMobile/Views/OnboardingView.swift	3	fork hook in iOS app code (calls fork-owned extension)
 CodexBarMobile/CodexBarMobile/Views/ProviderDetailView.swift	116	fork hook in iOS app code (calls fork-owned extension)
-CodexBarMobile/CodexBarMobile/Views/ProviderUsageView.swift	29	fork hook for wrapping account row
+CodexBarMobile/CodexBarMobile/Views/ProviderUsageView.swift	30	fork hook for wrapping account row
 CodexBarMobile/CodexBarMobile/Views/TokenActivityView.swift	42	fork hook in iOS app code (calls fork-owned extension)
 CodexBarMobile/CodexBarMobilePushExtension/PushExtension.entitlements	2	fork team/app-group/iCloud identity in entitlements
 CodexBarMobile/CodexBarMobileTests/MobileDisplayFormattingTests.swift	90	fork test coverage added to upstream-owned test file
