@@ -415,6 +415,7 @@ struct ProviderDetailView: View {
                 // Utilization history chart
                 if let history = self.provider.utilizationHistory, !history.isEmpty {
                     UtilizationHistoryView(series: history, tintColor: self.providerColor)
+                    ForkWeeklyQuotaBurnView(series: history, tintColor: self.providerColor) // fork hook
                 }
 
                 // Daily chart
