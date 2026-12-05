@@ -75,6 +75,7 @@
 		2F95648D7B6137DC85B62F37 /* ClaudePeakHoursTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247726F710DF2854B553518D /* ClaudePeakHoursTests.swift */; };
 		30BFBDF5CDA211625F20C093 /* UsageQuotaDetailPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8581CDFDBCC7B408B14A934E /* UsageQuotaDetailPresentation.swift */; };
 		3181B2D5BBB7820CABFD2601 /* CWLMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC74955D108073474BBBAB91 /* CWLMigrationTests.swift */; };
+		328A1A6DBD6698C399828A84 /* ForkWeeklyQuotaBurnTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC5C20CC877309A0F07A8FCE /* ForkWeeklyQuotaBurnTests.swift */; };
 		33F818074F133935C89B4097 /* CodexWorkspaceBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD8478C8A0C9D8732B72F7CB /* CodexWorkspaceBadge.swift */; };
 		34476739F93D540FD55B40AD /* UsageQuotaRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02279CC832CED3749189C9C /* UsageQuotaRenderTests.swift */; };
 		3605135099D7D1BAC66F67C3 /* V026Snapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = D03B5D90026D623962989109 /* V026Snapshots.swift */; };
@@ -347,6 +348,7 @@
 		F97B630E810DB48A4CB150C7 /* LinkageRecordMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCEB2C9879BAEC3DF4AEAB41 /* LinkageRecordMergeTests.swift */; };
 		F99A6E1EC059DC12E40DD690 /* WidgetConfigurationAppIntents+Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F892E57119EA8EF60240FB /* WidgetConfigurationAppIntents+Account.swift */; };
 		FB9D5B7205F68FB981613A0A /* WidgetLocalQuotaHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 741000A9CF31A96CDEF19A9D /* WidgetLocalQuotaHistory.swift */; };
+		FCCA8472EE815C2A33F7E4A3 /* ForkWeeklyQuotaBurnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA89F3F7FA5DFE76C2F4295 /* ForkWeeklyQuotaBurnView.swift */; };
 		FD2364635784A71AE994402E /* DeviceLifecycleEventTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4CAFB868825B9A3F09FE0AA /* DeviceLifecycleEventTests.swift */; };
 		FD7B1AA72AD0A426CB473876 /* QuotaPaceWindowSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 037C02AFA0AD5472CE3B718E /* QuotaPaceWindowSelection.swift */; };
 		FE0F6EED9F97E88267101B6C /* GrokBillingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8C6050FE3CCE339F505DF43 /* GrokBillingCard.swift */; };
@@ -575,6 +577,7 @@
 		5E75C0925B40108545FE35A3 /* KiroCreditsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KiroCreditsCard.swift; sourceTree = "<group>"; };
 		5F89ED2412573A766E96A8AE /* SoonestWeeklyResetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoonestWeeklyResetTests.swift; sourceTree = "<group>"; };
 		5F91E4B408D112D9728F4615 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/WidgetStatus.strings; sourceTree = "<group>"; };
+		5FA89F3F7FA5DFE76C2F4295 /* ForkWeeklyQuotaBurnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForkWeeklyQuotaBurnView.swift; sourceTree = "<group>"; };
 		61EDF7B476223EAB60B6A4A8 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/WidgetActivity.strings; sourceTree = "<group>"; };
 		621D68074A776C6DDAE3E81D /* ProviderAccountGroupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderAccountGroupTests.swift; sourceTree = "<group>"; };
 		637E4394D6D0E0F76AFD654A /* ProviderColorPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderColorPalette.swift; sourceTree = "<group>"; };
@@ -743,6 +746,7 @@
 		D9CC28A43890FFBA5BE49E0E /* UsageQuotaSourceResolverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageQuotaSourceResolverTests.swift; sourceTree = "<group>"; };
 		DBFBF4B7241CE271554F183C /* ZaiHourlyChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZaiHourlyChart.swift; sourceTree = "<group>"; };
 		DC3A52976034BA3F0CA44327 /* CodexBarMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexBarMobileApp.swift; sourceTree = "<group>"; };
+		DC5C20CC877309A0F07A8FCE /* ForkWeeklyQuotaBurnTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForkWeeklyQuotaBurnTests.swift; sourceTree = "<group>"; };
 		DCEB2C9879BAEC3DF4AEAB41 /* LinkageRecordMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkageRecordMergeTests.swift; sourceTree = "<group>"; };
 		DDDD1BE193D78E1F8BA7E3C7 /* CodexBarMobileWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CodexBarMobileWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		DDF19DFB181532F757F35E7C /* CWLPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CWLPerformanceTests.swift; sourceTree = "<group>"; };
@@ -875,6 +879,7 @@
 				FA78FB043B1F158AEA970465 /* CostTabInsightsResolverTests.swift */,
 				A4CAFB868825B9A3F09FE0AA /* DeviceLifecycleEventTests.swift */,
 				F06B5BB1489F508FCD20228A /* DualZoneReaderTests.swift */,
+				DC5C20CC877309A0F07A8FCE /* ForkWeeklyQuotaBurnTests.swift */,
 				DCEB2C9879BAEC3DF4AEAB41 /* LinkageRecordMergeTests.swift */,
 				F5C14FB019008FD0CC5CE92C /* MobileAdaptiveLayoutTests.swift */,
 				9CCC87791F1A5C860229EACF /* MobileDisplayFormattingTests.swift */,
@@ -1285,6 +1290,7 @@
 				477F069536CCC8340DF0B198 /* DeepSeekUsageCard.swift */,
 				777FFCFF0443DD9AC52685CD /* ElevenLabsCreditsCard.swift */,
 				CCB5B03C39186CBC42C349F8 /* EmptyStateView.swift */,
+				5FA89F3F7FA5DFE76C2F4295 /* ForkWeeklyQuotaBurnView.swift */,
 				E8C6050FE3CCE339F505DF43 /* GrokBillingCard.swift */,
 				8D0855CD28B09BC6FE3D911E /* GroqMetricsCard.swift */,
 				C84B30294EAC736A7B9E5F31 /* HeatmapShareCardView.swift */,
@@ -1608,6 +1614,7 @@
 				79CB19B99E02908405F7DA54 /* CostTabInsightsResolverTests.swift in Sources */,
 				FD2364635784A71AE994402E /* DeviceLifecycleEventTests.swift in Sources */,
 				37D05E7A04ABF89129C7D284 /* DualZoneReaderTests.swift in Sources */,
+				328A1A6DBD6698C399828A84 /* ForkWeeklyQuotaBurnTests.swift in Sources */,
 				F97B630E810DB48A4CB150C7 /* LinkageRecordMergeTests.swift in Sources */,
 				B51DF1D4DEDA3E174C81B79D /* MobileAdaptiveLayoutTests.swift in Sources */,
 				8A9A4E2E1CA72E072FCBB851 /* MobileDisplayFormattingTests.swift in Sources */,
@@ -1734,6 +1741,7 @@
 				0D28EE2951A26C6192D17673 /* DeviceSnapshotResolver.swift in Sources */,
 				753F40CEB17DC47E704E5EDE /* ElevenLabsCreditsCard.swift in Sources */,
 				2F25E64EEAF1963781B976C8 /* EmptyStateView.swift in Sources */,
+				FCCA8472EE815C2A33F7E4A3 /* ForkWeeklyQuotaBurnView.swift in Sources */,
 				FE0F6EED9F97E88267101B6C /* GrokBillingCard.swift in Sources */,
 				2DBF25B9E86E819649C2BE29 /* GroqMetricsCard.swift in Sources */,
 				CD8794A588F1F2899FE3409B /* HeatmapShareCardView.swift in Sources */,
