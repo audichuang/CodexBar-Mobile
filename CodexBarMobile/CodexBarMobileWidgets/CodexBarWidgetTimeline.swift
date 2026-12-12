@@ -78,7 +78,7 @@ struct CodexBarWidgetProvider: AppIntentTimelineProvider {
         let entry = CodexBarWidgetEntry(
             date: now,
             configuration: configuration,
-            snapshot: snapshot,
+            snapshot: WidgetLastKnownAccounts.reconcile(snapshot, accountChoice: accountChoice, now: now), // fork hook
             paceWindowChoice: paceWindowChoice,
             overviewSelection: overviewSelection,
             overviewQuota: overviewQuota,
