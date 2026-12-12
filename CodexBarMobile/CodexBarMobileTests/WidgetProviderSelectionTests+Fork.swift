@@ -153,10 +153,13 @@ extension WidgetProviderSelectionTests {
             .init(date: self.now, configuration: .init(mode: .overview), snapshot: snapshot, accountChoice: choice)
         }
         XCTAssertEqual(WidgetProviderSelection.quotaAccount(for: entry(accounts[2].id))?.id, accounts[2].id)
-        // No choice, or an account that is gone, follows the overview pick.
-        let automatic = WidgetProviderSelection.quotaAccount(for: entry(nil))?.id
-        XCTAssertNotNil(automatic)
-        XCTAssertEqual(WidgetProviderSelection.quotaAccount(for: entry("claude|gone@example.com"))?.id, automatic)
+        // No choice follows the overview pick; a chosen account missing from
+        // this read shows as unavailable instead of another account's numbers.
+        XCTAssertNotNil(WidgetProviderSelection.quotaAccount(for: entry(nil)))
+        let missing = WidgetProviderSelection.quotaAccount(for: entry("claude|gone@example.com"))
+        XCTAssertEqual(missing?.id, "claude|gone@example.com")
+        XCTAssertEqual(missing?.isError, true)
+        XCTAssertEqual(missing.flatMap { WidgetProviderSelection.quotaAccountName(of: $0, in: accounts) }, "gone")
         // Several accounts are named; a lone account is not.
         XCTAssertEqual(
             WidgetProviderSelection.quotaAccountName(of: accounts[2], in: accounts),
