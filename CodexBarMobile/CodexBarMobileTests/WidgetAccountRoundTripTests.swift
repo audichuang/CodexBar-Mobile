@@ -98,7 +98,7 @@ struct WidgetAccountRoundTripTests {
     }
 
     @available(iOS 27.0, *)
-    @Test func `An unknown account id falls back to the overview pick and keeps its id in the picker`() async throws {
+    @Test func `An unknown account id shows as unavailable and keeps its id in the picker`() async throws {
         let rendered = self.snapshot
         func entry(_ choice: String?) -> CodexBarWidgetEntry {
             CodexBarWidgetEntry(
@@ -107,8 +107,8 @@ struct WidgetAccountRoundTripTests {
                 snapshot: rendered,
                 accountChoice: choice)
         }
-        let automatic = try #require(WidgetProviderSelection.quotaAccount(for: entry(nil)))
-        #expect(WidgetProviderSelection.quotaAccount(for: entry("claude|gone@example.com"))?.id == automatic.id)
+        let missing = try #require(WidgetProviderSelection.quotaAccount(for: entry("claude|gone@example.com")))
+        #expect(missing.id == "claude|gone@example.com" && missing.isError)
 
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("account-round-trip-unknown-\(UUID().uuidString).json")

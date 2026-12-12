@@ -130,13 +130,12 @@ enum WidgetProviderSelection {
     /// with the most accounts is used, ties going to the snapshot order. A
     /// configured provider without data shows one unavailable tile.
     /// The provider quota widget's account: the chosen one, else the
-    /// overview's pick for the provider. An account that is no longer synced
-    /// falls back to that pick.
+    /// overview's pick for the provider. A chosen account missing from this
+    /// read (a partial or KVS fallback fetch) shows as unavailable, never as
+    /// another account.
     static func quotaAccount(for entry: CodexBarWidgetEntry) -> CodexBarWidgetProviderSummary? {
-        if let choice = entry.accountChoice,
-           let account = entry.snapshot.topProviders.first(where: { $0.id == choice })
-        {
-            return account
+        if let choice = entry.accountChoice {
+            return entry.snapshot.topProviders.first { $0.id == choice } ?? self.unavailableAccount(choice, in: entry)
         }
         return self.resolve(
             from: entry.snapshot.topProviders,
@@ -146,13 +145,14 @@ enum WidgetProviderSelection {
     }
 
     /// The account name the provider quota widget shows, only when the
-    /// provider has several accounts.
+    /// provider has several accounts or the chosen one is missing.
     static func quotaAccountName(
         of provider: CodexBarWidgetProviderSummary,
         in providers: [CodexBarWidgetProviderSummary]) -> String?
     {
+        let siblings = providers.filter { $0.providerID == provider.providerID }
         guard let label = provider.accountLabel,
-              providers.count(where: { $0.providerID == provider.providerID }) > 1
+              siblings.count > 1 || !siblings.contains(where: { $0.id == provider.id })
         else { return nil }
         return label
     }

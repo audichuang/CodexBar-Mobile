@@ -102,3 +102,29 @@ extension CodexBarWidgetSnapshotBuilder {
         return organization
     }
 }
+
+extension WidgetProviderSelection {
+    /// A chosen provider quota account this read did not return, keyed like
+    /// `CodexBarWidgetSnapshotBuilder.accountKey` ("provider|email").
+    static func unavailableAccount(_ choice: String, in entry: CodexBarWidgetEntry) -> CodexBarWidgetProviderSummary {
+        let parts = choice.split(separator: "|", maxSplits: 1).map(String.init)
+        let providerID = parts.first ?? choice
+        let email = parts.count > 1 && parts[1] != "_" ? parts[1] : nil
+        let name = entry.snapshot.topProviders.first { $0.providerID == providerID }?.providerName
+            ?? entry.configuration.providers?.first { $0.id == providerID }?.name
+            ?? providerID
+        return CodexBarWidgetProviderSummary(
+            id: choice,
+            providerName: name,
+            providerID: providerID,
+            loginMethod: nil,
+            usagePercent: nil,
+            todayCostUSD: nil,
+            thirtyDayCostUSD: nil,
+            tokensToday: nil,
+            isError: true,
+            statusMessage: String(localized: "Unavailable"),
+            lastUpdated: entry.date,
+            accountLabel: CodexBarWidgetSnapshotBuilder.accountLabel(label: nil, email: email, organization: nil))
+    }
+}
