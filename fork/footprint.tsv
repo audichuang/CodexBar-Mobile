@@ -24,7 +24,7 @@ CodexBarMobile/CodexBarMobileTests/ProviderAccountGroupTests.swift	21	fork test 
 CodexBarMobile/CodexBarMobileTests/WidgetConfigurationAppIntentsTests.swift	34	fork test coverage added to upstream-owned test file
 CodexBarMobile/CodexBarMobileWidgetOptions/WidgetOptions.entitlements	2	fork team/app-group/iCloud identity in entitlements
 CodexBarMobile/CodexBarMobileWidgets/CodexBarWidgets.swift	6	fork widget hook (calls fork-owned extension)
-CodexBarMobile/CodexBarMobileWidgets/CodexBarWidgetTimeline.swift	15	fork widget hook (calls fork-owned extension)
+CodexBarMobile/CodexBarMobileWidgets/CodexBarWidgetTimeline.swift	17	fork widget hook (calls fork-owned extension)
 CodexBarMobile/CodexBarMobileWidgets/StatusWidgetTimeline.swift	47	fork widget hook (calls fork-owned extension)
 CodexBarMobile/CodexBarMobileWidgets/WidgetActivityTimeline.swift	3	fork widget hook (calls fork-owned extension)
 CodexBarMobile/CodexBarMobileWidgets/WidgetExtension.entitlements	4	fork team/app-group/iCloud identity in entitlements
