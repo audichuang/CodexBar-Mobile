@@ -128,3 +128,101 @@ extension WidgetProviderSelection {
             accountLabel: CodexBarWidgetSnapshotBuilder.accountLabel(label: nil, email: email, organization: nil))
     }
 }
+
+/// Fork: the accounts the widget last saw on a full CloudKit read. A degraded read (an offline
+/// iPad falls back to KVS, which holds only the last-writing Mac's snapshot, or to nothing; or a
+/// CloudKit read that misses an account) would otherwise drop or swap a chosen account. The
+/// remembered copy keeps its last numbers; its old `lastUpdated` and `isStale` show the stale mark.
+enum WidgetLastKnownAccounts {
+    /// Older memories are dropped so a removed account does not linger.
+    static let maxAge: TimeInterval = 7 * 24 * 60 * 60
+
+    static var url: URL? {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: ForkIdentity.appGroup)?
+            .appendingPathComponent("widget-last-known-accounts.json")
+    }
+
+    /// The timeline hook: reads the memory, reconciles, and saves the memory when it changed.
+    static func reconcile(
+        _ snapshot: CodexBarWidgetSnapshot,
+        accountChoice: String?,
+        now: Date) -> CodexBarWidgetSnapshot
+    {
+        guard let url = self.url else { return snapshot }
+        let remembered = (try? Data(contentsOf: url))
+            .flatMap { try? JSONDecoder().decode([CodexBarWidgetProviderSummary].self, from: $0) } ?? []
+        let result = self.reconciled(snapshot, accountChoice: accountChoice, remembered: remembered, now: now)
+        if result.remembered != remembered, let data = try? JSONEncoder().encode(result.remembered) {
+            try? data.write(to: url, options: .atomic)
+        }
+        return result.snapshot
+    }
+
+    static func reconciled(
+        _ snapshot: CodexBarWidgetSnapshot,
+        accountChoice: String?,
+        remembered: [CodexBarWidgetProviderSummary],
+        now: Date) -> (snapshot: CodexBarWidgetSnapshot, remembered: [CodexBarWidgetProviderSummary])
+    {
+        // The KVS fallback after a CloudKit error carries the error as its message.
+        let fullRead = snapshot.state == .loaded && snapshot.message == nil
+        var memory = remembered.filter { now.timeIntervalSince($0.lastUpdated) < self.maxAge }
+        if fullRead {
+            // An account that errors this time keeps its last good numbers in memory.
+            let good = snapshot.topProviders.filter { !$0.isError }
+            let goodIDs = Set(good.map(\.id))
+            memory = good + memory.filter { !goodIDs.contains($0.id) }
+        }
+        let shown = Set(snapshot.topProviders.map(\.id))
+        let missing = memory.filter { !shown.contains($0.id) }
+        // A full read lends only this widget's chosen account, so no widget revives a removed one.
+        let lent = fullRead ? missing.filter { $0.id == accountChoice } : missing
+        guard !lent.isEmpty else { return (snapshot, memory) }
+        let providers = snapshot.topProviders + lent.map { $0.aged(now: now) }
+        return (CodexBarWidgetSnapshot(
+            state: .loaded,
+            generatedAt: snapshot.generatedAt,
+            latestSyncAt: snapshot.latestSyncAt ?? lent.map(\.lastUpdated).max(),
+            deviceCount: snapshot.deviceCount,
+            providerCount: providers.count,
+            errorCount: providers.count(where: \.isError),
+            todayCostUSD: snapshot.todayCostUSD,
+            todayCostIsLowerBound: snapshot.todayCostIsLowerBound,
+            thirtyDayCostUSD: snapshot.thirtyDayCostUSD,
+            todayTokens: snapshot.todayTokens,
+            maxUsagePercent: providers.compactMap(\.usagePercent).max(),
+            topProviders: providers,
+            message: snapshot.message,
+            isStale: snapshot.isStale || !fullRead), memory)
+    }
+}
+
+extension CodexBarWidgetProviderSummary {
+    /// A remembered summary as of `now`: a session whose reset has passed has started over at
+    /// zero, as `CodexBarWidgetSnapshotBuilder.summary` does. Weekly figures already age in
+    /// `WidgetProviderSelection.overviewFigures`.
+    fileprivate func aged(now: Date) -> CodexBarWidgetProviderSummary {
+        guard let reset = self.sessionResetsAt, reset <= now else { return self }
+        return CodexBarWidgetProviderSummary(
+            id: self.id,
+            providerName: self.providerName,
+            providerID: self.providerID,
+            loginMethod: self.loginMethod,
+            usagePercent: self.usagePercent,
+            resetsAt: self.resetsAt,
+            todayCostUSD: self.todayCostUSD,
+            todayCostIsLowerBound: self.todayCostIsLowerBound,
+            thirtyDayCostUSD: self.thirtyDayCostUSD,
+            tokensToday: self.tokensToday,
+            isError: self.isError,
+            statusMessage: self.statusMessage,
+            lastUpdated: self.lastUpdated,
+            quotaPace: self.quotaPace,
+            weeklyResetsAt: self.weeklyResetsAt,
+            weeklyUsedPercent: self.weeklyUsedPercent,
+            accountLabel: self.accountLabel,
+            sessionUsedPercent: self.sessionUsedPercent.map { _ in 0 },
+            sessionResetsAt: nil,
+            sessionWindowMinutes: self.sessionWindowMinutes)
+    }
+}
