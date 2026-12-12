@@ -200,6 +200,11 @@ s_mac_full() {
 
 s_ios_tests() {
   local log="$GATE_DIR/gate-ios-raw.log" list="$GATE_DIR/gate-ios-fail.txt" udid state
+  # The resident device is often parked in the NAS vault between runs; ensure restores it (no-op when local).
+  if command -v sim-vault >/dev/null 2>&1 &&
+    ! sim-vault ensure "$IOS_SIM_NAME" --create com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro-Max >"$log" 2>&1; then
+    return 1
+  fi
   # Resolve the resident simulator by exact name; a missing or duplicated name fails the stage
   # instead of letting xcodebuild pick (or clone) some other device.
   read -r udid state < <(xcrun simctl list devices -j | python3 -c '
