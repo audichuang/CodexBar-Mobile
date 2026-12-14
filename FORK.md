@@ -31,7 +31,7 @@ temporary devices `CB tmp <task>`; never `booted`; the window is Xcode's `Device
 | Add a localized string | Follow the localization scripts (see Generated files); xcstrings are union-merged. |
 | Add a script or workflow | `Scripts/fork/<name>.sh` or a new workflow file. Edit an upstream script only for identity, within its footprint budget. |
 | Add a test | New `*Fork*Tests.swift` or `<Upstream>Tests+Fork.swift`. Appending to an upstream test file counts against its budget; avoid. |
-| Carry a fix we sent upstream that is not merged yet | Do not wait for the merge. Fix body in a fork-owned file, the upstream file only calls it; the footprint row and catalogue entry say which upstream PR it carries and to drop it when that PR merges (example: `CloudSyncBatchRecordProvider+ForkDeleteHash.swift`). |
+| Carry a fix we sent upstream that is not merged yet | Do not wait for the merge. Fix body in a fork-owned file, the upstream file only calls it; the footprint row and catalogue entry say which upstream PR it carries and to drop it when that PR merges (example: the delete-hash carry for o1xhack/CodexBar-Mobile#234, dropped in the 0.87 sync once it merged). |
 | Style every Mac menu card (font, environment) | Hook the content in `makeMenuCardItem` (`StatusItemController+MenuCardItems.swift`). The real menu mostly hosts the split header, usage and credits section views, so a modifier on `UsageMenuCardView.body` misses them. |
 | Add a Mac/iOS behavior that must match across the sync wire | Add a case to `Tests/CodexBarTests/ForkSyncIntegrationTests.swift` (see Required tests). |
 
@@ -88,8 +88,8 @@ Fork-only: `.github/workflows/release-mac.yml`, `.github/README.md`.
 
 These carry identity strings or fork packaging calls and nothing else. Larger fork logic goes to `Scripts/fork/` (for example `package_app.sh` calls `Scripts/fork/package_app_fork.sh`).
 
-- Release and CI: `Scripts/changelog-to-html.sh`, `Scripts/check_fork_readme.sh`, `Scripts/check_pr_review_gate.sh`, `Scripts/check-release-assets.sh`, `Scripts/ci_macos_test_gate.sh`, `Scripts/cloudkit/deploy_schema.sh`, `Scripts/compile_and_run.sh`, `Scripts/deploy_quota_account_email_field.sh`, `Scripts/make_appcast.sh`, `Scripts/package_app.sh`, `Scripts/release.sh`, `Scripts/sign-and-notarize.sh`, `Scripts/sparkle_helpers.sh`, `Scripts/upload_ios_testflight.sh`, `Scripts/upstream-release-monitor.mjs`
-- Their tests: `Scripts/test_fork_readme_guard.sh`, `Scripts/test_ios_upload_contract.sh`, `Scripts/test_package_product_paths.sh`, `Scripts/test_package_signing.sh`, `Scripts/test_packaged_app_launch.py`, `Scripts/test_pr_review_gate.sh`, `Scripts/test_release_cli_workflow.sh`, `Scripts/test_release_temp_cleanup.py`
+- Release and CI: `Scripts/changelog-to-html.sh`, `Scripts/check_fork_readme.sh`, `Scripts/check_pr_review_gate.sh`, `Scripts/check-release-assets.sh`, `Scripts/ci_macos_test_gate.sh`, `Scripts/cloudkit/deploy_schema.sh`, `Scripts/cloudkit/ProductivityAcceptance.swift`, `Scripts/cloudkit/productivity_probe.py`, `Scripts/compile_and_run.sh`, `Scripts/deploy_quota_account_email_field.sh`, `Scripts/make_appcast.sh`, `Scripts/package_app.sh`, `Scripts/release.sh`, `Scripts/sign-and-notarize.sh`, `Scripts/sparkle_helpers.sh`, `Scripts/upload_ios_testflight.sh`, `Scripts/upstream-release-monitor.mjs`
+- Their tests: `Scripts/cloudkit/test_productivity_probe.py`, `Scripts/test_fork_readme_guard.sh`, `Scripts/test_ios_upload_contract.sh`, `Scripts/test_package_product_paths.sh`, `Scripts/test_package_signing.sh`, `Scripts/test_packaged_app_launch.py`, `Scripts/test_pr_review_gate.sh`, `Scripts/test_release_cli_workflow.sh`, `Scripts/test_release_temp_cleanup.py`
 
 ### Entitlements and plists (identity values)
 
