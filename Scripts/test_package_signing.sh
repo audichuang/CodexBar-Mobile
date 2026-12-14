@@ -163,6 +163,7 @@ for configuration, signing, profile_present, allow_lldb in itertools.product(
         app_entitlements = plistlib.loads((root / '.build/entitlements/CodexBar.entitlements').read_bytes())
         widget_entitlements = plistlib.loads((root / '.build/entitlements/CodexBarWidget.entitlements').read_bytes())
         cli_entitlements = plistlib.loads((root / '.build/entitlements/CodexBarCLI.entitlements').read_bytes())
+        assert app_entitlements['com.apple.security.automation.apple-events'] is True
         cloudkit = signing == 'identity'
         if cloudkit:
             assert app_entitlements['com.apple.developer.team-identifier'] == '3TUERHN53E'
@@ -178,6 +179,7 @@ for configuration, signing, profile_present, allow_lldb in itertools.product(
             assert 'com.apple.developer.icloud-services' not in app_entitlements
             assert 'com.apple.security.application-groups' not in cli_entitlements
         assert widget_entitlements['com.apple.security.app-sandbox'] is True
+        assert 'com.apple.security.automation.apple-events' not in widget_entitlements
         embedded = app / 'Contents/embedded.provisionprofile'
         assert embedded.exists() == profile_present
         if embedded.exists():

@@ -46,9 +46,9 @@ public enum CodexProviderDescriptor {
                 sharePlanLabels: [
                     "guest": "Guest", "free": "Free", "go": "Go", "plus": "Plus", "plus plan": "Plus",
                     "chatgpt plus": "Plus", "chatgpt-plus": "Plus", "chatgpt_plus": "Plus",
-                    "pro": "Pro 20x", "codex pro": "Pro 20x",
-                    "prolite": "Pro 5x", "pro_lite": "Pro 5x", "pro-lite": "Pro 5x",
-                    "pro lite": "Pro 5x", "codex pro lite": "Pro 5x",
+                    "pro": "Pro", "codex pro": "Pro",
+                    "prolite": "Pro Lite", "pro_lite": "Pro Lite", "pro-lite": "Pro Lite",
+                    "pro lite": "Pro Lite", "codex pro lite": "Pro Lite",
                     "free_workspace": "Free Workspace", "team": "Team", "business": "Business",
                     "education": "Education", "quorum": "Quorum", "k12": "K12",
                     "enterprise": "Enterprise", "edu": "Edu",
@@ -171,6 +171,8 @@ public enum CodexProviderDescriptor {
                 // OAuth credential so model-scoped limits and account identity are not replaced
                 // by a browser dashboard result. Managed workspaces must stay on OAuth.
                 return context.codexWorkspaceID == nil ? [pat, oauth, web, cli] : [pat, oauth]
+            case .statusline:
+                return []
             }
         case .app:
             switch context.sourceMode {
@@ -184,6 +186,8 @@ public enum CodexProviderDescriptor {
                 return [pat]
             case .auto:
                 return context.codexWorkspaceID == nil ? [pat, oauth, cli] : [pat, oauth]
+            case .statusline:
+                return []
             }
         }
     }
@@ -331,10 +335,6 @@ struct CodexCLIUsageStrategy: ProviderFetchStrategy {
             sourceLabel: "codex-cli")
     }
 
-    func shouldFallback(on _: Error, context _: ProviderFetchContext) -> Bool {
-        false
-    }
-
     static func resolvedBinary(
         env: [String: String],
         loginPATH: [String]? = LoginShellPathCache.shared.current,
@@ -386,10 +386,6 @@ struct CodexOAuthNativeRefreshCLIStrategy: ProviderFetchStrategy {
 
     func fetch(_ context: ProviderFetchContext) async throws -> ProviderFetchResult {
         try await CodexCLIUsageStrategy().fetch(context)
-    }
-
-    func shouldFallback(on _: Error, context _: ProviderFetchContext) -> Bool {
-        false
     }
 }
 
