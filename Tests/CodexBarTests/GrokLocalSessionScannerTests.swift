@@ -269,7 +269,7 @@ struct GrokLocalSessionScannerTests {
             lookbackDays: 30,
             now: now)
 
-        #expect(summary.sessionCount == 1)
+        #expect(summary.daily.map(\.sessionCount).reduce(0, +) == 1)
         #expect(summary.totalTokens == 100)
         #expect(try summary.daily.map(\.date) == [
             #require(GrokLocalSessionScanner.dayKey(for: oldestIncludedDay, calendar: calendar)),
@@ -367,11 +367,7 @@ struct GrokLocalSessionScannerTests {
             for: scannedAt,
             calendar: capturedCalendar))
         let summary = GrokLocalSessionSummary(
-            sessionCount: 1,
             totalTokens: 250,
-            lastSessionAt: scannedAt,
-            primaryModel: "grok-4.6",
-            models: ["grok-4.6"],
             daily: [GrokLocalDailyBucket(
                 date: capturedDay,
                 totalTokens: 250,

@@ -569,7 +569,7 @@ struct CloudSyncSnapshotMigrationDeleteRetryTests {
 struct CloudSyncSnapshotMigrationSaveThenDeleteTests {
     @Test
     func `authoritative reconciliation protects an email predecessor until its slot replacement saves`() throws {
-        let slot = Self.claudeSnapshot(accountID: "claude-swap:2", email: "owner@example.com")
+        let slot = SyncModelTests.claudeSnapshot(accountID: "claude-swap:2", email: "owner@example.com")
         let predecessor = AccountSnapshotSyncPayload(
             provider: .claude,
             deviceID: slot.deviceID,
@@ -600,7 +600,7 @@ struct CloudSyncSnapshotMigrationSaveThenDeleteTests {
 
     @Test
     func `no email predecessor also waits for its slot replacement save`() throws {
-        let slot = Self.claudeSnapshot(accountID: "claude-swap:2", email: "")
+        let slot = SyncModelTests.claudeSnapshot(accountID: "claude-swap:2", email: "")
         let predecessor = AccountSnapshotSyncPayload(
             provider: .claude,
             deviceID: slot.deviceID,
@@ -788,8 +788,8 @@ struct CloudSyncSnapshotMigrationSaveThenDeleteTests {
 
     @Test
     func `terminally skipped sibling is staged before a confirmed replacement can delete`() throws {
-        let first = Self.claudeSnapshot(accountID: "claude-swap:1", email: "shared@example.com")
-        let second = Self.claudeSnapshot(accountID: "claude-swap:2", email: "shared@example.com")
+        let first = SyncModelTests.claudeSnapshot(accountID: "claude-swap:1", email: "shared@example.com")
+        let second = SyncModelTests.claudeSnapshot(accountID: "claude-swap:2", email: "shared@example.com")
         let predecessor = try #require(first.emailKeyedPredecessorRecordName())
         #expect(second.emailKeyedPredecessorRecordName() == predecessor)
 
@@ -812,8 +812,8 @@ struct CloudSyncSnapshotMigrationSaveThenDeleteTests {
 
     @Test
     func `removed terminally skipped sibling releases its predecessor guard`() throws {
-        let first = Self.claudeSnapshot(accountID: "claude-swap:1", email: "shared@example.com")
-        let removed = Self.claudeSnapshot(accountID: "claude-swap:2", email: "shared@example.com")
+        let first = SyncModelTests.claudeSnapshot(accountID: "claude-swap:1", email: "shared@example.com")
+        let removed = SyncModelTests.claudeSnapshot(accountID: "claude-swap:2", email: "shared@example.com")
         let predecessor = try #require(first.emailKeyedPredecessorRecordName())
 
         // Reproduce the next authoritative refresh after the second slot terminally
@@ -848,7 +848,7 @@ struct CloudSyncSnapshotMigrationSaveThenDeleteTests {
 
     @Test
     func `removed swap guard never deletes a predecessor that is live again`() throws {
-        let removed = Self.claudeSnapshot(accountID: "claude-swap:1", email: "owner@example.com")
+        let removed = SyncModelTests.claudeSnapshot(accountID: "claude-swap:1", email: "owner@example.com")
         let predecessor = try #require(removed.emailKeyedPredecessorRecordName())
         var pending = [removed.recordName: Set([predecessor])]
 
@@ -862,8 +862,8 @@ struct CloudSyncSnapshotMigrationSaveThenDeleteTests {
 
     @Test
     func `final predecessor deletion boundary covers the topology state matrix`() throws {
-        let first = Self.claudeSnapshot(accountID: "claude-swap:1", email: "shared@example.com")
-        let second = Self.claudeSnapshot(accountID: "claude-swap:2", email: "shared@example.com")
+        let first = SyncModelTests.claudeSnapshot(accountID: "claude-swap:1", email: "shared@example.com")
+        let second = SyncModelTests.claudeSnapshot(accountID: "claude-swap:2", email: "shared@example.com")
         let predecessor = try #require(first.emailKeyedPredecessorRecordName())
 
         struct Scenario {

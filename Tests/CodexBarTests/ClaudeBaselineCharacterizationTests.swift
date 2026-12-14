@@ -380,7 +380,7 @@ struct ClaudeBaselineCharacterizationTests {
         await self.withBackgroundKeychainAccess {
             await ClaudeOAuthKeychainReadStrategyPreference.withTaskOverrideForTesting(.securityCLIExperimental) {
                 await ClaudeOAuthKeychainPromptPreference.withTaskOverrideForTesting(.onlyOnUserAction) {
-                    await self.withNoOAuthCredentials {
+                    await ClaudeFetcherTestFixture.withNoOAuthCredentials {
                         let outcome = await self.fetchOutcome(
                             runtime: .app,
                             sourceMode: .auto,

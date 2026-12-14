@@ -128,6 +128,7 @@ extension UsageStore {
             ] + extraWindows.map {
                 (Self.quotaWarningLane(for: $0.window.period, fallback: .weekly), $0.window, $0.id, $0.title)
             }
+        let activeWindowIDs = Set(windows.compactMap(\.2))
         // Family and aggregate lanes use different keys but share the source-transition baseline.
         if source != nil {
             let priorSource = self.quotaWarningState

@@ -77,7 +77,7 @@ package final class ProductivityNativeCollector: @unchecked Sendable {
 
     static func codexHomes(
         ambient: URL,
-        store: any ManagedCodexAccountMetadataLoading,
+        store: FileManagedCodexAccountStore,
         plan: inout Plan) throws -> [URL]
     {
         // A damaged registry cannot supply an owner or authorize a managed home. Retry its read next tick.
