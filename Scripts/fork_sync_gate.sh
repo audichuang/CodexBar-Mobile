@@ -120,7 +120,8 @@ s_version() {
   local up
   up=$(sed -n 's/^UPSTREAM_VERSION=//p' version.env)
   [[ -n "$up" ]] || { echo "UPSTREAM_VERSION missing in version.env"; return 1; }
-  [[ "$BASE_TAG" == "$up".* ]] || { echo "base tag $BASE_TAG does not match UPSTREAM_VERSION=$up"; return 1; }
+  # A synthetic base on a steipete release keeps its version unsuffixed (v0.87.0-mobile.*).
+  [[ "$BASE_TAG" == "$up".* || "$BASE_TAG" == "$up"-* ]] || { echo "base tag $BASE_TAG does not match UPSTREAM_VERSION=$up"; return 1; }
   grep -qE '^FORK_PATCH=[0-9]*$' version.fork.env || { echo "FORK_PATCH malformed in version.fork.env"; return 1; }
 }
 
