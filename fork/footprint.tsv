@@ -46,11 +46,14 @@ Scripts/check_fork_readme.sh	8	fork identity adaptation of upstream release/CI s
 Scripts/check_pr_review_gate.sh	6	fork identity adaptation of upstream release/CI script
 Scripts/check-release-assets.sh	2	fork identity adaptation of upstream release/CI script
 Scripts/ci_macos_test_gate.sh	2	fork identity adaptation of upstream release script test
+Scripts/cloudkit/ProductivityAcceptance.swift	6	fork identity adaptation of upstream release/CI script
 Scripts/cloudkit/deploy_schema.sh	4	fork identity adaptation of upstream release/CI script
+Scripts/cloudkit/productivity_probe.py	8	fork identity adaptation of upstream release/CI script
+Scripts/cloudkit/test_productivity_probe.py	12	fork identity adaptation of upstream release script test
 Scripts/compile_and_run.sh	4	fork identity adaptation of upstream release/CI script
 Scripts/deploy_quota_account_email_field.sh	10	fork identity adaptation of upstream release/CI script
 Scripts/make_appcast.sh	7	fork identity adaptation of upstream release/CI script
-Scripts/package_app.sh	34	fork identity adaptation of upstream release/CI script
+Scripts/package_app.sh	46	fork identity adaptation of upstream release/CI script
 Scripts/release.sh	40	fork identity adaptation of upstream release/CI script
 Scripts/sign-and-notarize.sh	13	fork identity adaptation of upstream release/CI script; 10s launch survival
 Scripts/sparkle_helpers.sh	2	fork identity adaptation of upstream release/CI script
@@ -58,7 +61,7 @@ Scripts/test_fork_readme_guard.sh	2	fork identity adaptation of upstream release
 Scripts/test_ios_upload_contract.sh	12	fork identity adaptation of upstream release script test
 Scripts/test_package_product_paths.sh	12	fork identity adaptation of upstream release script test
 Scripts/test_packaged_app_launch.py	2	fork identity adaptation of upstream launch test
-Scripts/test_package_signing.sh	10	fork identity adaptation of upstream release script test
+Scripts/test_package_signing.sh	20	fork identity adaptation of upstream release script test
 Scripts/test_pr_review_gate.sh	12	fork identity adaptation of upstream release script test
 Scripts/test_release_cli_workflow.sh	2	fork identity adaptation of upstream release script test
 Scripts/test_release_temp_cleanup.py	3	fork identity adaptation of upstream release script test
