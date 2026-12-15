@@ -47,12 +47,13 @@ struct TokenAccountSyncCoverageTests {
         //     not expose token-account catalog support.
         //   v0.39.0 added Qoder cookie-based token accounts.
         //   v0.59.0-v0.66.0 added seven more token-account providers.
+        //   v0.87.0 retired Antigravity saved accounts (quota now comes from `agy usage --json`).
         // If this count changes (up or down), confirm the catalog change
         // was intentional. The set is deliberately listed verbatim — if
         // upstream renames or removes a provider, this test fails loudly
         // rather than silently shipping a regressed sync.
         let expected: Set = [
-            "openai", "claude", "deepseek", "antigravity", "zai",
+            "openai", "claude", "deepseek", "zai",
             "cursor", "opencode", "opencodego", "factory", "minimax",
             "manus", "augment", "ollama", "abacus", "mistral",
             "copilot", "venice", "stepfun",
