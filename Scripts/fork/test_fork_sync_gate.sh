@@ -125,7 +125,8 @@ case "$*" in
 esac
 STUB
 chmod +x "$TMP/swiftstub.sh"
-PY=/opt/homebrew/bin/python3.15; [[ -x "$PY" ]] || PY=python3
+PY=$(gate_python) || exit 1
+"$PY" -c 'import os, sys; sys.exit(not hasattr(os, "waitid"))'; expect "gate_python picks a python with os.waitid" 0 $? "$PY"
 "$PY" "$ROOT_DIR/Scripts/fork/gate_mac_groups.py" "$TMP/swiftstub.sh" 1 30 >"$TMP/kill.log" 2>&1
 mac_fail_list "$TMP/kill.log" >"$TMP/kill.list"; cp "$TMP/kill.list" "$TMP/kill.base"
 check_test_outcome mac 1 "$TMP/kill.list" "$TMP/kill.base" "$TMP/kill.log" >"$TMP/kill.out" 2>&1; expect "group kill -9 beside known failure fails" 1 $? "$(cat "$TMP/kill.out")"
