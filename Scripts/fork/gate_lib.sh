@@ -18,6 +18,17 @@ ensure_worktree_debug_link() {
 }
 
 # Print failing test names the way the baseline files were produced.
+# The grouped runner needs os.waitid (3.13+); PATH python3 may be older and Homebrew versions come and go.
+gate_python() {
+  local c
+  for c in python3.15 python3.14 python3.13 python3; do
+    command -v "$c" >/dev/null 2>&1 && "$c" -c 'import os, sys; sys.exit(not hasattr(os, "waitid"))' 2>/dev/null &&
+      { command -v "$c"; return 0; }
+  done
+  echo "gate: no python3 with os.waitid (3.13+) on PATH" >&2
+  return 1
+}
+
 mac_fail_list() { grep -E '✘ Test .* failed|Test [Cc]ase .* failed' "$1" | grep -vE '^◇| started\.$' | sed -E 's/ (after|\().*//' | sort -u; }
 ios_fail_list() { grep -E 'Test [Cc]ase .* failed|✘ Test .* failed' "$1" | grep -vE '^◇| started\.$' | sed -E 's/ (after|on |\().*//' | sort -u; }
 

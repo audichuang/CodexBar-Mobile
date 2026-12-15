@@ -189,8 +189,7 @@ s_mac_full() {
   # Plain `swift test` gives hundreds of false failures here, so use the grouped runner, but through
   # a wrapper that keeps going after a failing group: collect every failure, then diff against the baseline.
   # The runner swaps HOME per group, so the scratch path must be absolute.
-  local py=/opt/homebrew/bin/python3.15
-  [[ -x "$py" ]] || py=python3
+  local py; py=$(gate_python) || return 1
   CODEXBAR_SWIFT_SCRATCH=$SCRATCH \
   GATE_PY=$py GATE_SWIFT="$ROOT_DIR/Scripts/fork/swift_scratch.sh" GATE_GROUPS="$ROOT_DIR/Scripts/fork/gate_mac_groups.py" \
     bash -c 'source Scripts/test_environment.sh; exec "$GATE_PY" "$GATE_GROUPS" "$GATE_SWIFT" 12 180' >"$log" 2>&1
