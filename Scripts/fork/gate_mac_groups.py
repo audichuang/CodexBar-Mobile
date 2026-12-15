@@ -18,6 +18,8 @@ import ci_swift_test_by_suite as runner  # noqa: E402
 
 
 def main() -> int:
+    # A Claude Code profile exports this; the Claude OAuth suites then read the real profile and fail.
+    os.environ.pop("CLAUDE_CONFIG_DIR", None)
     command = [sys.argv[1]]
     group_size = int(sys.argv[2]) if len(sys.argv) > 2 else 12
     timeout = int(sys.argv[3]) if len(sys.argv) > 3 else 180
