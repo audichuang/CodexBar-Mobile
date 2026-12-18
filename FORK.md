@@ -81,6 +81,7 @@ Source of truth is `fork/footprint.tsv` (path, max changed lines against the bas
 |---|---|
 | `.github/workflows/release-cli.yml`, `.github/workflows/release-linux-desktop.yml` | identity values |
 | `.github/workflows/release-mac-verify.yml` | identity plus fork release verify steps (inline) |
+| `.github/workflows/upstream-monitor.yml` | second step runs `Scripts/fork/upstream-fork-release-monitor.mjs`: an issue for each upstream-fork release whose tag has commits not on `mobile-dev` (compare API, so a base from a newer steipete version does not hide it). Its titles contain the steipete version as a prefix (`v0.88.0.1-mobile…`), which the steipete step's substring dedupe would read as `v0.88.0`; the step order keeps steipete first |
 
 Fork-only: `.github/workflows/release-mac.yml`, `.github/README.md`.
 
