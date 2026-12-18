@@ -22,3 +22,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node Scripts/upstream-release-monitor.mjs --apply
+
+      - name: Check fork parent releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node Scripts/fork/upstream-fork-release-monitor.mjs --apply
