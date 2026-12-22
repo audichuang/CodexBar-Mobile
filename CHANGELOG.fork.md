@@ -14,6 +14,7 @@ Fork-only changes. Upstream history lives in CHANGELOG.md.
 
 ## Unreleased
 
+- Synced to the upstream 0.87.0.1 / Mobile 3.6.0 release (iPhone app 3.7.0), replacing the fork's own v0.87.0 merge base with upstream's.
 - Synced to the upstream 0.85.0.2 / Mobile 3.6.0 release, retaining the fork’s account and widget presentation.
 
 ### Changed

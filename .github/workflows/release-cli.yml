@@ -290,7 +290,7 @@ jobs:
 
           if [[ "$GITHUB_EVENT_NAME" == release && "${{ matrix.platform }}" == macos ]]; then
             APP_ZIP="CodexBar-${RELEASE_TAG#v}.zip"
-            TEAM_ID=3TUERHN53E
+            TEAM_ID=37HFR5V2JJ
             if [[ "$GITHUB_REPOSITORY" == steipete/CodexBar ]]; then
               APP_ZIP="CodexBar-macos-universal-${RELEASE_TAG#v}.zip"
               TEAM_ID=Y5PE65HELJ
