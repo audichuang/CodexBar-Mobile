@@ -144,7 +144,7 @@ These carry identity strings or fork packaging calls and nothing else. Larger fo
 | `CodexBarMobile/CodexBarMobileWidgets/WidgetActivityTimeline.swift` | oslog subsystem via `ForkIdentity` | |
 | `CodexBarMobile/CodexBarWidgetShared/CodexBarWidgetEntry.swift` | `accountChoice` stored property | |
 | `CodexBarMobile/CodexBarWidgetShared/CodexBarWidgetSnapshot.swift`, `CodexBarMobile/CodexBarWidgetShared/ProviderSnapshotMerger.swift` | `accountLabel` and session fields carried through merge | `CodexBarWidgetSnapshot+Accounts.swift` |
-| `CodexBarMobile/CodexBarWidgetShared/StatusWidgetConfigurationAdapter.swift`, `CodexBarMobile/CodexBarWidgetShared/WidgetActivityProjection.swift`, `CodexBarMobile/CodexBarWidgetShared/WidgetProviderCatalogue.swift`, `CodexBarMobile/CodexBarWidgetShared/WidgetProviderSelection.swift` | account-aware selection and catalogue (partly inline) | `WidgetProviderCatalogue+Accounts.swift` |
+| `CodexBarMobile/CodexBarWidgetShared/StatusWidgetConfigurationAdapter.swift`, `CodexBarMobile/CodexBarWidgetShared/WidgetActivityProjection.swift`, `CodexBarMobile/CodexBarWidgetShared/WidgetProviderCatalogue.swift`, `CodexBarMobile/CodexBarWidgetShared/WidgetProviderSelection.swift` | account-aware selection and catalogue (partly inline); `WidgetProviderCatalogue.read` rebuilds each record since v0.87.0.1 and must pass `accounts` on, or the widget account picker is empty | `WidgetProviderCatalogue+Accounts.swift` |
 | `CodexBarMobile/CodexBarWidgetShared/WidgetConfigurationAppIntents.swift` | two App Intent kind names | `WidgetConfigurationAppIntents+Account.swift` |
 
 ### Tests added inside upstream test files
