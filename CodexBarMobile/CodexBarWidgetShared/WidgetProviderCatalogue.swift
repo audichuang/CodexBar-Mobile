@@ -182,7 +182,8 @@ enum WidgetProviderCatalogue {
                 id: $0.id,
                 name: ProviderUsageSnapshot.currentProviderName(providerID: $0.id, providerName: $0.name),
                 windows: $0.windows,
-                defaultWindowID: $0.defaultWindowID)
+                defaultWindowID: $0.defaultWindowID,
+                accounts: $0.accounts)
         }
     }
 
