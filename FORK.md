@@ -73,13 +73,14 @@ Source of truth is `fork/footprint.tsv` (path, max changed lines against the bas
 | `version.env` | comment naming the upstream commit when the sync base is not a release tag | `UPSTREAM_VERSION` must still match the base tag |
 | `CodexBarMobile/project.yml` | `configFiles:` entries for `Fork.xcconfig`, `$(FORK_*)` ids, fork source groups | fork identity and fork-owned sources in each target |
 | `CodexBarMobile/CodexBarMobile.xcodeproj/project.pbxproj` | generated | regenerate with xcodegen; budget grows with fork-owned source files |
+| `CodexBarMobile/CodexBarMobile.xcodeproj/xcshareddata/xcschemes/CodexBarMobile.xcscheme`, `CodexBarMobile/CodexBarMobile.xcodeproj/xcshareddata/xcschemes/CodexBarMobileLiveQA.xcscheme` | generated | a release-tag base carries the schemes of upstream's older xcodegen; ours adds one line each. Drop the rows when `xcodegen generate` leaves the schemes unchanged |
 | `docs/RELEASING.md` | fork release docs adaptation | |
 
 ### CI and release workflows
 
 | File | Hook |
 |---|---|
-| `.github/workflows/release-cli.yml`, `.github/workflows/release-linux-desktop.yml` | identity values |
+| `.github/workflows/release-cli.yml`, `.github/workflows/release-linux-desktop.yml` | identity values; manual dispatch only |
 | `.github/workflows/release-mac-verify.yml` | identity plus fork release verify steps (inline) |
 | `.github/workflows/upstream-monitor.yml` | second step runs `Scripts/fork/upstream-fork-release-monitor.mjs`: an issue for each upstream-fork release whose tag has commits not on `mobile-dev` (compare API, so a base from a newer steipete version does not hide it). Its titles contain the steipete version as a prefix (`v0.88.0.1-mobile…`), which the steipete step's substring dedupe would read as `v0.88.0`; the step order keeps steipete first |
 
