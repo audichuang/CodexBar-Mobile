@@ -39,7 +39,7 @@ CodexBarMobile/CodexBarWidgetShared/WidgetActivityProjection.swift	3	fork widget
 CodexBarMobile/CodexBarWidgetShared/WidgetConfiguration.xcstrings	180	fork localization keys (union-merge, regenerate with locale scripts)
 CodexBarMobile/CodexBarWidgetShared/WidgetConfigurationAppIntents.swift	2	fork widget hook (calls fork-owned +Accounts/Fork extension)
 CodexBarMobile/CodexBarWidgetShared/WidgetLocalQuotaHistory.swift	2	fork app-group identity via ForkIdentity
-CodexBarMobile/CodexBarWidgetShared/WidgetProviderCatalogue.swift	15	fork widget hook (calls fork-owned +Accounts/Fork extension)
+CodexBarMobile/CodexBarWidgetShared/WidgetProviderCatalogue.swift	17	fork widget hook (calls fork-owned +Accounts/Fork extension)
 CodexBarMobile/CodexBarWidgetShared/WidgetProviderSelection.swift	77	fork widget hook (calls fork-owned +Accounts/Fork extension)
 CodexBarMobile/project.yml	51	xcodegen source: fork identity, fork source groups and Fork.xcconfig wiring
 docs/RELEASING.md	4	fork release docs adaptation
