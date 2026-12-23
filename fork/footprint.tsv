@@ -72,7 +72,7 @@ Scripts/upload_ios_testflight.sh	14	fork identity adaptation of upstream release
 Scripts/upstream-release-monitor.mjs	2	fork identity adaptation of upstream release/CI script
 Shared/iCloud/CloudConstants.swift	2	fork identity or sync hook in shared iCloud/model code
 Shared/iCloud/CloudOperationDeadline.swift	2	fork identity or sync hook in shared iCloud/model code
-Shared/iCloud/CloudSyncManager.swift	2	fork identity or sync hook in shared iCloud/model code
+Shared/iCloud/CloudSyncManager.swift	4	fork identity or sync hook in shared iCloud/model code
 Shared/Models/UsageSnapshot.swift	7	fork identity or sync hook in shared iCloud/model code
 Shared/Notifications/NSEInvocationLog.swift	2	fork identity or sync hook in shared iCloud/model code
 Sources/CodexBar/CodexbarApp.swift	7	fork hook in Mac app/core code (calls fork-owned extension)
