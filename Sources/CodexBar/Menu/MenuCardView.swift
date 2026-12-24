@@ -267,8 +267,7 @@ private struct UsageMenuCardHeaderView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: UsageMenuCardLayout.headerLineSpacing) {
             HStack(alignment: .firstTextBaseline, spacing: UsageMenuCardLayout.headerColumnSpacing) {
-                // fork hook: provider avatar, MenuCard+ForkDecorations.swift
-                ForkProviderTitle(name: self.model.providerName, color: self.model.progressColor)
+                ForkProviderTitle(name: self.model.providerName, color: self.model.progressColor) // fork hook: avatar
                 Spacer()
                 Text(self.model.email).font(.subheadline)
                     .foregroundStyle(MenuHighlightStyle.secondary(self.isHighlighted))
