@@ -140,6 +140,13 @@ struct ForkProviderTitle: View {
 extension UsageMenuCardView.Model {
     /// Claude account cards show the user's account label (e.g. "la") rather than the fetched login email,
     /// which upstream only uses as a fallback.
+    static func forkRedactedTitle(_ input: Input, fallback: String) -> String {
+        PersonalInfoRedactor.redactAccountLabel(
+            self.forkAccountLabelTitle(input) ?? fallback,
+            isEnabled: input.hidePersonalInfo,
+            ordinal: input.accountPrivacyOrdinal)
+    }
+
     static func forkAccountLabelTitle(_ input: Input) -> String? {
         // Provider-specific by design: only Claude token accounts carry user-named labels (la／Audi／ethan) here.
         guard input.provider == .claude, input.accountIsAuthoritative,

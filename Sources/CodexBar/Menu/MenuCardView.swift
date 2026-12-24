@@ -848,9 +848,7 @@ extension UsageMenuCardView.Model {
         return UsageMenuCardView.Model(
             provider: input.provider,
             providerName: input.metadata.displayName,
-            email: PersonalInfoRedactor.redactAccountLabel(
-                Self.forkAccountLabelTitle(input) ?? accountLabel, // fork hook: MenuCard+ForkDecorations.swift
-                isEnabled: input.hidePersonalInfo, ordinal: input.accountPrivacyOrdinal),
+            email: Self.forkRedactedTitle(input, fallback: accountLabel), // fork hook: MenuCard+ForkDecorations.swift
             accountIdentityFingerprint: Self.trackedAccountIdentityFingerprint(
                 input: input,
                 accountLabel: accountLabel),

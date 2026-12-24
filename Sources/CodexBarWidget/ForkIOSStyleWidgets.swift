@@ -712,7 +712,7 @@ struct ForkProviderQuotaWidgetView: View {
 
     private func header(_ summary: ForkProviderSummary) -> some View {
         HStack(spacing: 6) {
-            ProviderMark(provider: summary.provider, isSelected: true, size: 18)
+            ProviderMark(provider: summary.provider, size: 18)
             Text(summary.name)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(self.palette.primary)
