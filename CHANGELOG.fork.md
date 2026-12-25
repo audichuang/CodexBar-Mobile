@@ -14,6 +14,7 @@ Fork-only changes. Upstream history lives in CHANGELOG.md.
 
 ## Unreleased
 
+- Synced to the upstream 0.88.3.1 / Mobile 3.8.0 release (iPhone app 3.9.0): Proton Lumo, several WorkBuddy accounts, Czech, and compressed Codex sessions in costs, plus upstream v0.88.2–v0.88.3 fixes. The Codex cost cache rebuilds once after the update.
 - Synced to the upstream 0.88.1.1 / Mobile 3.7.1 release (iPhone app 3.8.0): Meshy, Higgsfield and Google AI Ultra providers, plus upstream v0.88.0–v0.88.1 fixes. The Codex cost cache rebuilds once after the update.
 - Synced to the upstream 0.87.0.2 / Mobile 3.7.0 release (iPhone app 3.7.1): months of subscription utilization history with one bar per actual reset, plus fixes for a first-launch crash and stalled iCloud refreshes.
 - Synced to the upstream 0.87.0.1 / Mobile 3.6.0 release (iPhone app 3.7.0), replacing the fork's own v0.87.0 merge base with upstream's.
