@@ -23,11 +23,9 @@ struct ForkSyncIntegrationTests {
     }
 
     private func makeSettingsStore(suite: String) -> SettingsStore {
-        let defaults = UserDefaults(suiteName: suite)!
-        defaults.removePersistentDomain(forName: suite)
         UserDefaults.standard.removeObject(forKey: MockProviderInjector.userDefaultsKey)
         return SettingsStore(
-            userDefaults: defaults,
+            userDefaults: InMemoryUserDefaults(),
             configStore: testConfigStore(suiteName: suite),
             zaiTokenStore: NoopZaiTokenStore(),
             syntheticTokenStore: NoopSyntheticTokenStore())
